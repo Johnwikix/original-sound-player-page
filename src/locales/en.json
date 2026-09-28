@@ -50,6 +50,13 @@
       "cta_primary": "Get the visualizer",
       "cta_secondary": "Learn more",
       "now_playing": "Now Playing"
+    },
+    "video": {
+      "eyebrow": "Promotional video",
+      "title": "Promotional video",
+      "subtitle": "Edited from real captures to showcase the main UI and the playback experience.",
+      "iframe_title": "OriginalSound HQ Player promo - Bilibili",
+      "cta_bilibili": "Watch on Bilibili"
     }
   },
   "guide": {

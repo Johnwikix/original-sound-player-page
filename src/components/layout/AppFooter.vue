@@ -37,7 +37,7 @@ const socialLinks = computed(() => [
   {
     key: 'bili',
     label: 'Bilibili',
-    href: 'https://www.bilibili.com/video/BV1f5pgzAEcs',
+    href: 'https://www.bilibili.com/video/BV13ehE6DErQ',
   },
   {
     key: 'gh',

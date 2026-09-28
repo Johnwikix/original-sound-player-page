@@ -50,6 +50,13 @@
       "cta_primary": "下载可视化工具",
       "cta_secondary": "了解更多",
       "now_playing": "正在播放"
+    },
+    "video": {
+      "eyebrow": "宣传视频",
+      "title": "宣传视频",
+      "subtitle": "用实机画面剪辑而成，展示播放器的主要界面与播放体验。",
+      "iframe_title": "原音 HQ 播放器 宣传视频 - Bilibili",
+      "cta_bilibili": "前往 Bilibili 观看"
     }
   },
   "guide": {
