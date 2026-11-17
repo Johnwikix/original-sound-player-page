@@ -18,7 +18,7 @@
     "hero": {
       "eyebrow": "为音乐而生的桌面播放器",
       "title": "原音HQ播放器",
-      "subtitle": "释放你的音乐灵魂。7 种动态着色器背景与逐字歌词动效，搭配专业 DSP 与高精度无损输出，带来极致的沉浸式聆听体验。",
+      "subtitle": "释放你的音乐灵魂。本地与 WebDAV 多源曲库、歌曲版本管理，配合 7 种动态着色器背景、逐字歌词动效与专业 DSP，带来极致的沉浸式聆听体验。",
       "cta_primary": "前往 Microsoft Store",
       "cta_secondary": "在 GitHub 查看",
       "scroll": "向下滚动"
@@ -35,7 +35,7 @@
     "features": {
       "eyebrow": "核心特性",
       "title": "为聆听而生",
-      "subtitle": "六大核心能力，覆盖本地音乐播放、音效校正与听感统计的完整需求。"
+      "subtitle": "六大核心能力，覆盖多源曲库管理、歌曲版本、歌词动效、音效校正与听感统计的完整需求。"
     },
     "spectrum": {
       "eyebrow": "配套工具",
@@ -73,6 +73,14 @@
       "getting-started": {
         "title": "快速上手",
         "intro": "从零开始：系统要求、安装方式、添加音乐库。"
+      },
+      "library": {
+        "title": "音乐库与歌曲版本",
+        "intro": "曲库浏览与排序、重复音频的版本归组、播放列表、首页推荐与播放统计。"
+      },
+      "sources": {
+        "title": "音乐源与设备",
+        "intro": "WebDAV 远程音乐源、USB 设备传输与 Last.fm 听歌记录。"
       },
       "audio": {
         "title": "音频设置",

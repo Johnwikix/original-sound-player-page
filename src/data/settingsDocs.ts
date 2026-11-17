@@ -49,9 +49,9 @@ export const settingsDocs: DocChapter[] = [
         nameEn: 'Add Music Folder',
         type: 'text',
         description:
-          '应用启动后可通过四种方式添加音乐：点击「选择文件夹」按钮、拖拽文件夹到主窗口、在设置中启用「文件夹监听」自动检测、或使用「重新扫描」刷新已有库。',
+          '应用启动后可通过多种方式添加音乐：点击「选择文件夹」按钮、拖拽文件夹到主窗口、在设置中启用「文件夹监听」自动检测、或使用「重新扫描」刷新已有库；远程曲库可在设置中接入 WebDAV 服务器。',
         descriptionEn:
-          'After launching, add music in four ways: click the "Select Folder" button, drag and drop a folder onto the main window, enable "Folder Watch" in settings for automatic detection, or use "Rescan" to refresh the existing library.',
+          'After launching, add music in several ways: click the "Select Folder" button, drag and drop a folder onto the main window, enable "Folder Watch" in settings for automatic detection, or use "Rescan" to refresh the existing library. Remote libraries can be added by connecting a WebDAV server in settings.',
       },
       {
         name: '开始播放',
@@ -74,8 +74,116 @@ export const settingsDocs: DocChapter[] = [
     ],
   },
   {
-    key: 'audio',
+    key: 'library',
     number: '01',
+    icon: '🎼',
+    titleKey: 'guide.chapters.library.title',
+    introKey: 'guide.chapters.library.intro',
+    items: [
+      {
+        name: '浏览与排序',
+        nameEn: 'Browsing & Sorting',
+        type: 'text',
+        description:
+          '曲库可按歌曲、专辑、艺术家、文件夹与收藏夹分类浏览，搜索覆盖标题、艺术家、专辑、自定义标签与原始文件名（含扩展名）；排序支持默认、标题、艺术家、专辑、专辑艺术家、流派、发行年份升序与降序，以及添加时间与更新时间。',
+        descriptionEn:
+          'Browse the library by songs, albums, artists, folders and favorites; search covers title, artist, album, custom tags and original file names (with extension). Sorting covers the default order, title, artist, album, album artist, genre, release year (ascending and descending), added time and updated time.',
+      },
+      {
+        name: '歌曲版本管理',
+        nameEn: 'Song Version Management',
+        type: 'text',
+        description:
+          '标题、专辑与艺术家署名一致的重复文件自动归组为同一首歌的多个版本，音频文件不会被删除或改写。歌曲详情的「版本」页可切换版本、设为首选、关联已有版本或拆出为独立歌曲，并可撤销上一次分组操作。',
+        descriptionEn:
+          'Duplicate files with matching title, album and artist credits are grouped automatically as multiple versions of one song; audio files are never deleted or rewritten. The "Versions" page in song details can switch versions, set a preferred one, link existing versions, or split a version into a standalone song, and the last grouping action can be undone.',
+      },
+      {
+        name: '缺失版本与自动选版',
+        nameEn: 'Missing Versions & Auto Selection',
+        type: 'text',
+        description:
+          '文件丢失的版本整行置灰，可在详情中移除，且不影响同一首歌的收藏、歌单位置与共享歌词。自动播放优先使用可用的本地文件，其次是完整缓存与在线版本，同类版本优先选择更高音质。',
+        descriptionEn:
+          'Versions whose files are missing are greyed out and can be removed from the details view without affecting the song\'s favorites, playlist entries, or shared lyrics. Automatic playback prefers an available local file, then a fully cached or online copy, and picks the higher-quality source among equivalent versions.',
+      },
+      {
+        name: '播放列表与收藏',
+        nameEn: 'Playlists & Favorites',
+        type: 'text',
+        description:
+          '创建和管理自定义播放列表，并把歌曲加入收藏的「最爱音频列表」。同一首歌的多个版本共享收藏与歌词；歌单中的重复位置默认保留，并跟随所选版本播放。',
+        descriptionEn:
+          'Create and manage custom playlists, and keep tracks in the dedicated "Favorite Audio List". Multiple versions of one song share favorites and lyrics; duplicate entries in a playlist are kept by default and follow the selected version.',
+      },
+      {
+        name: '首页推荐',
+        nameEn: 'Home Recommendations',
+        type: 'text',
+        description:
+          '首页提供精选轮播、为你推荐、最近常听、相似听感、好久没听与换个流派听听等栏目。推荐基于本地标签与音频特征生成，可结合 Last.fm 相似信号；「换一批」在保留当前播放队列的前提下更新推荐，空曲库可拖放导入，也可把首页设为启动默认入口。',
+        descriptionEn:
+          'The home page offers a featured carousel plus For You, Recently Played, Soundalikes, Rediscover and Explore Other Genres sections. Recommendations are built from local tags and audio features, optionally blended with Last.fm similarity; "another batch" refreshes the list while keeping the current playback queue. Empty libraries accept drag-and-drop import, and the home page can be set as the default start page.',
+      },
+      {
+        name: '播放统计',
+        nameEn: 'Listening Statistics',
+        type: 'text',
+        description:
+          '统计页提供累计收听时长、曲目数、活跃天数、时段活跃度与 Top 歌曲/歌手/专辑，可按时间范围筛选并包含「全部时间」。历史曲目被移除后，封面会回退到同专辑或同艺术家的现存曲目。',
+        descriptionEn:
+          'The stats page provides total listening time, track counts, active days, hourly activity and top songs/artists/albums, with selectable ranges including "All time". When a historical track is removed from the library, its cover falls back to an existing track from the same album or artist.',
+      },
+    ],
+  },
+  {
+    key: 'sources',
+    number: '02',
+    icon: '📡',
+    titleKey: 'guide.chapters.sources.title',
+    introKey: 'guide.chapters.sources.intro',
+    items: [
+      {
+        name: 'WebDAV 音乐源',
+        nameEn: 'WebDAV Sources',
+        type: 'text',
+        description:
+          '接入 WebDAV 服务器（NAS、Alist/OpenList 等），与本地音乐同库管理：目录树浏览选择扫描根，增量扫描并自动读取标题、艺术家、专辑与内嵌封面，自动匹配同名 .lrc 歌词。播放使用 HTTP Range 流式传输，断流恢复后从上次进度继续；可选音频缓存让完整缓存的歌曲离线也能播放，来源离线时会实时标记并弱化显示。',
+        descriptionEn:
+          'Connect WebDAV servers (NAS, Alist/OpenList, etc.) and manage them alongside local music: browse the remote directory tree to pick scan roots, scan incrementally, and read title, artist, album and embedded cover art automatically, matching same-named .lrc lyrics. Playback streams over HTTP Range and resumes from the last position after a drop; an optional audio cache keeps fully cached tracks playable offline, and offline sources are marked live and dimmed.',
+      },
+      {
+        name: 'USB 设备传输',
+        nameEn: 'USB Device Transfer',
+        type: 'text',
+        description:
+          '曲库页的设备下拉框可选择可移动磁盘或安卓手机（MTP 内部存储与 SD 卡）。右键「发送至USB设备」可按原始格式直传，或转码为 WAV、FLAC、ALAC、MP3、AAC、OGG、OPUS（有损格式可选码率），并同步原文、翻译与音译三类歌词文件；写入前会预检目标路径，冲突文件不覆盖并给出明确提示。',
+        descriptionEn:
+          'The device drop-down in the library page lists removable disks and Android phones (MTP internal storage and SD cards). Right-click "Send to USB Device" to send the original format, or transcode to WAV, FLAC, ALAC, MP3, AAC, OGG or OPUS (with a bitrate choice for lossy formats); original, translation and pronunciation lyrics are written alongside. Target paths are checked before writing, so conflicting files are never overwritten and are reported clearly.',
+      },
+      {
+        name: '设备扫描与导入',
+        nameEn: 'Device Scan & Import',
+        type: 'text',
+        description:
+          '连接设备后自动增量扫描目录并缓存标签，发送台账记录已传输曲目以避免重复发送，曲库中已发送的歌曲会显示设备存在标记；同时可以扫描并导入设备中已有的音乐。',
+        descriptionEn:
+          'After a device is connected, its folders are scanned incrementally and tags are cached. A send ledger records what has already been transferred so nothing is sent twice, and transferred songs are marked in the library. Music already on the device can be scanned and imported as well.',
+      },
+      {
+        name: 'Last.fm 听歌记录',
+        nameEn: 'Last.fm Scrobbling',
+        type: 'text',
+        description:
+          '填入自备 API 凭据并连接账号后，自动上报听歌记录与正在播放；离线时本地缓存，联网自动补报，本地播放历史可按原始时间补报。收藏与 Last.fm 喜爱曲目保持单向同步，也可手动上报现有收藏。',
+        descriptionEn:
+          'Enter your own API credentials and connect an account to report plays and now playing automatically. Offline plays are cached and submitted when back online, and local history can be submitted with its original timestamps. Favorites stay in one-way sync with Last.fm loved tracks, and existing favorites can be uploaded manually.',
+      },
+    ],
+  },
+  {
+    key: 'audio',
+    number: '03',
     icon: '🎵',
     titleKey: 'guide.chapters.audio.title',
     introKey: 'guide.chapters.audio.intro',
@@ -187,7 +295,7 @@ export const settingsDocs: DocChapter[] = [
   },
   {
     key: 'dsp',
-    number: '02',
+    number: '04',
     icon: '🎛️',
     titleKey: 'guide.chapters.dsp.title',
     introKey: 'guide.chapters.dsp.intro',
@@ -250,7 +358,7 @@ export const settingsDocs: DocChapter[] = [
   },
   {
     key: 'interface',
-    number: '03',
+    number: '05',
     icon: '🖥️',
     titleKey: 'guide.chapters.interface.title',
     introKey: 'guide.chapters.interface.intro',
@@ -277,7 +385,7 @@ export const settingsDocs: DocChapter[] = [
   },
   {
     key: 'advanced',
-    number: '04',
+    number: '06',
     icon: '⚙️',
     titleKey: 'guide.chapters.advanced.title',
     introKey: 'guide.chapters.advanced.intro',
@@ -326,7 +434,7 @@ export const settingsDocs: DocChapter[] = [
   },
   {
     key: 'shortcuts',
-    number: '05',
+    number: '07',
     icon: '⌨️',
     titleKey: 'guide.chapters.shortcuts.title',
     introKey: 'guide.chapters.shortcuts.intro',
@@ -408,7 +516,7 @@ export const settingsDocs: DocChapter[] = [
   },
   {
     key: 'cover',
-    number: '06',
+    number: '08',
     icon: '🎨',
     titleKey: 'guide.chapters.cover.title',
     introKey: 'guide.chapters.cover.intro',
@@ -526,7 +634,7 @@ export const settingsDocs: DocChapter[] = [
   },
   {
     key: 'lyrics',
-    number: '07',
+    number: '09',
     icon: '📝',
     titleKey: 'guide.chapters.lyrics.title',
     introKey: 'guide.chapters.lyrics.intro',
@@ -676,7 +784,7 @@ export const settingsDocs: DocChapter[] = [
   },
   {
     key: 'appearance',
-    number: '08',
+    number: '10',
     icon: '🌗',
     titleKey: 'guide.chapters.appearance.title',
     introKey: 'guide.chapters.appearance.intro',
@@ -738,7 +846,7 @@ export const settingsDocs: DocChapter[] = [
   },
   {
     key: 'close-button',
-    number: '09',
+    number: '11',
     icon: '🚪',
     titleKey: 'guide.chapters.close-button.title',
     introKey: 'guide.chapters.close_button.intro',

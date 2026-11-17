@@ -98,7 +98,7 @@ onMounted(() => {
             <circle cx="6" cy="18" r="3" />
             <circle cx="18" cy="16" r="3" />
           </svg>
-          12+ {{ t('home.meta.formats') }}
+          15 {{ t('home.meta.formats') }}
         </span>
         <span class="meta-divider" aria-hidden="true">·</span>
         <span class="meta-item">

@@ -10,7 +10,7 @@ const openId = ref<number | null>(1)
 
 const items = computed(() =>
   faqData
-    .filter((item) => item.id !== 9 || locale.value === 'zh')
+    .filter((item) => locale.value !== 'en' || item.stepsEn.length > 0)
     .map((item) => ({
       ...item,
       question: locale.value === 'en' ? item.questionEn : item.question,

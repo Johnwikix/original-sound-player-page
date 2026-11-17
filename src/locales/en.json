@@ -18,7 +18,7 @@
     "hero": {
       "eyebrow": "A desktop player built for music",
       "title": "OriginalSound HQ Player",
-      "subtitle": "Unleash your musical soul. Seven dynamic shader backgrounds and word-by-word lyric animations, paired with professional DSP and high-precision lossless output for the ultimate immersive listening experience.",
+      "subtitle": "Unleash your musical soul. Local and WebDAV libraries, song version management, seven dynamic shader backgrounds, word-by-word lyric animations, and professional DSP come together for the ultimate immersive listening experience.",
       "cta_primary": "Get on Microsoft Store",
       "cta_secondary": "View on GitHub",
       "scroll": "Scroll down"
@@ -35,7 +35,7 @@
     "features": {
       "eyebrow": "Core features",
       "title": "Built for listening",
-      "subtitle": "Six core capabilities covering local playback, DSP correction and listening stats."
+      "subtitle": "Six core capabilities covering multi-source libraries, song versions, lyric motion, DSP correction, and listening statistics."
     },
     "spectrum": {
       "eyebrow": "Companion tool",
@@ -73,6 +73,14 @@
       "getting-started": {
         "title": "Getting Started",
         "intro": "From scratch: system requirements, installation, and adding your music library."
+      },
+      "library": {
+        "title": "Library & Song Versions",
+        "intro": "Browsing and sorting, grouping duplicate recordings into versions, playlists, home recommendations, and listening statistics."
+      },
+      "sources": {
+        "title": "Music Sources & Devices",
+        "intro": "WebDAV remote sources, USB device transfers, and Last.fm scrobbling."
       },
       "audio": {
         "title": "Audio Settings",

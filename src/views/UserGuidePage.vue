@@ -56,7 +56,7 @@ watch(locale, () => {
               <div class="stat-label">{{ t('guide.stat.settings') }}</div>
             </div>
             <div class="guide-stat">
-              <div class="stat-num">2</div>
+              <div class="stat-num">7</div>
               <div class="stat-label">{{ t('guide.stat.langs') }}</div>
             </div>
           </div>
