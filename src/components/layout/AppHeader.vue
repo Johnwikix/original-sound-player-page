@@ -94,10 +94,6 @@ watch(
   },
 )
 
-watch(locale, (val) => {
-  document.documentElement.lang = val === 'zh' ? 'zh-CN' : 'en'
-})
-
 const isActive = (to: string) => {
   if (to === '/') return route.path === '/'
   return route.path.startsWith(to)
@@ -113,7 +109,7 @@ const toggleLocale = () => {
   <header class="app-header" :class="{ scrolled, 'menu-open': menuOpen }">
     <div class="header-inner">
       <router-link to="/" class="brand" @click="closeMenu">
-        <img src="/logo.png" alt="OriginalSound HQ" class="brand-logo" width="32" height="32" />
+        <img src="/logo.png" alt="" class="brand-logo" width="32" height="32" />
         <span class="brand-name">{{ t('brand.name') }}</span>
       </router-link>
 

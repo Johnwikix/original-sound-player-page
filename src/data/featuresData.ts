@@ -14,24 +14,24 @@ const base = (import.meta.env.BASE_URL || '/') + 'screenshots/'
 export const featuresData: Feature[] = [
   {
     id: 1,
-    title: '逐字歌词与着色器背景',
-    titleEn: 'Word-by-word Lyrics & Shader Backgrounds',
+    title: 'HDR 播放页与逐字歌词',
+    titleEn: 'HDR Now Playing & Synced Lyrics',
     content:
-      '7 种动态着色器背景（流体、PS3 XMB、旋转网格、液态流、渐变流动、波动、色彩共振）按封面取色实时渲染，支持光波与雾化氛围；播放页逐字歌词逐字点亮、字符浮动缩放，换行采用流波弹簧、逐行错峰等缓动曲线（可调）；原文与翻译双语对照，兼容 TTML 双语歌词，内置本地发音音译引擎。',
+      '在支持 HDR 的显示器上查看着色器背景、标题与逐字歌词。可调参考白点与峰值，选择实时随封面配色的动态着色器，并在歌词上应用浮动、视差或频谱辉光。支持双语 TTML 歌词和本地音译。',
     contentEn:
-      'Seven dynamic shader backgrounds (Fluid, PS3 XMB, Rotating Mesh, Liquid Flow, Gradient Flow, Wavy, Chromatic Resonance) render live from cover colors with light-wave and fog ambience. Lyrics light up word by word with floating/scaling characters and eased per-line scrolling (FlowWave spring, staggered lines — both adjustable); original and translation are shown side by side, TTML dual-language lyrics are supported, and a local romanization engine is built in.',
+      'See shader backgrounds, titles, and synced lyrics in HDR on compatible displays. Adjust reference white and peak brightness, choose dynamic cover-based shaders, and configure lyric motion, parallax, and spectrum glow. Bilingual TTML lyrics and local romanization are supported.',
     image: `${base}playing-lyrics.jpg`,
     imageEn: `${base}en/playing-lyrics.jpg`,
     accent: 'violet',
   },
   {
     id: 2,
-    title: '十段均衡器与响度均一化',
-    titleEn: '10-band EQ & Loudness Normalization',
+    title: '十段均衡器与快速音效',
+    titleEn: '10-band EQ & Sound Presets',
     content:
-      '内置自定义十段均衡器，各频段增益与 Q 值独立可调并提供多种预设；按 EBU R128 后台分析整曲响度，平滑应用固定增益并缓存结果，不改文件、不压缩动态；统一前级增益按合成频响峰值自动补偿，动态压限器可设峰值保护上限。',
+      '独立调整十段均衡器的增益与 Q 值，或在播放栏选择音乐厅混响、清晰人声与温暖低频等预设。可按 EBU R128 分析整曲响度并应用固定增益。统一前级增益可按合成频响峰值自动补偿，动态压限器可设置峰值上限。',
     contentEn:
-      'A custom 10-band equalizer with per-band gain and adjustable Q plus presets. Full-track loudness is analyzed in the background per EBU R128 and applied as a cached fixed gain — files are never modified and dynamics stay intact. A unified preamp auto-compensates from the combined response peak, and the dynamic compressor offers an adjustable peak-protection ceiling.',
+      'Adjust gain and Q across ten bands, or choose Concert Hall reverb, clear vocals, and warm bass from the playback bar. EBU R128 loudness analysis applies a fixed gain to each track. The preamp can compensate for the combined response peak, and the dynamic compressor has an adjustable peak limit.',
     image: `${base}equalizer.jpg`,
     imageEn: `${base}en/equalizer.jpg`,
     accent: 'cyan',
@@ -49,39 +49,51 @@ export const featuresData: Feature[] = [
     accent: 'amber',
   },
   {
-    id: 4,
-    title: '音乐库、版本管理与音乐源',
-    titleEn: 'Library, Versions & Remote Sources',
+    id: 7,
+    title: '本地与网络曲库',
+    titleEn: 'Local and Network Music Library',
     content:
-      '按歌曲、专辑、艺术家、文件夹或收藏夹多维浏览，支持发行年份等排序；标题、专辑与艺术家署名一致的重复文件自动归组为同一首歌的多个版本，可设首选、拆分或移除缺失版本；接入 WebDAV 服务器（NAS、Alist/OpenList 等）与本地音乐同库管理，可选音频缓存离线播放；内置收听热力图、时段活跃度与 Top 榜单统计。',
+      '管理本地文件与 WebDAV、Jellyfin、Navidrome、飞牛音乐曲目。可同步收藏、导入或配对歌单并上报播放。可归组管理同一首歌的版本，并缓存 WebDAV 音频供离线播放。支持本地 CUE 整轨分曲入库、播放和导出。',
     contentEn:
-      'Browse by songs, albums, artists, folders or favorites with sorting by release year and more; duplicate files with matching title, album and artist credits are grouped as multiple versions of one song — set a preferred version, split groups, or remove missing ones. WebDAV servers (NAS, Alist/OpenList, etc.) are managed alongside local music, with an optional audio cache for offline playback. A listening heatmap, hourly activity chart and Top charts are built in.',
-    image: `${base}stats.jpg`,
-    imageEn: `${base}en/stats.jpg`,
+      'Organize local files and music from WebDAV, Jellyfin, Navidrome, or FeiNiu Music. Sync favorites, import or pair playlists, and report plays on supported servers. Group different versions of the same song and cache WebDAV tracks for offline playback. Import, play, and export individual tracks from local CUE albums.',
+    image: `${base}library-sources.jpg`,
+    imageEn: `${base}en/library-sources.jpg`,
+    accent: 'amber',
+  },
+  {
+    id: 4,
+    title: '播放统计与听歌报告',
+    titleEn: 'Listening Stats & Reports',
+    content:
+      '查看收听热力图、活跃时段和歌曲、艺人、专辑榜单。可回顾本月、本年和历期的听歌报告，预览并导出 1080 × 1350 PNG 总结图。',
+    contentEn:
+      'View your listening heatmap, active hours, and top tracks, artists, and albums. Browse monthly and yearly reports for current or past periods and export a 1080 × 1350 PNG summary.',
+    image: `${base}listening-report.jpg`,
+    imageEn: `${base}en/listening-report.jpg`,
     accent: 'cyan',
   },
   {
     id: 5,
-    title: '桌面歌词与任务栏联动',
-    titleEn: 'Desktop Lyrics & Taskbar',
+    title: '桌面歌词与任务栏控制',
+    titleEn: 'Desktop Lyrics & Taskbar Controls',
     content:
-      '独立桌面歌词窗口悬停在桌面上方：逐字/逐行模式、双行显示（原文+翻译）、描边发光、雾化/飘雪/雨滴特效与自定义配色，锁定不挡操作，看歌词无需切回播放器；任务栏同步显示滚动歌词、实时频谱与播放控制。',
+      '桌面歌词支持逐字或逐行、原文与翻译双行显示、描边与动态特效。可切换为任务栏歌词，在任务栏看实时频谱、调音量、切换设备、锁定或缩放歌词，并在应用图标上查看播放进度。',
     contentEn:
-      'A standalone desktop lyrics overlay with word-by-word or line modes, dual-line display (original + translation), glow and outline, fog/snow/rain effects and custom colors — lockable, click-through, no need to switch back to the player. The taskbar shows scrolling lyrics, a live spectrum, and playback controls.',
+      'Show synced lyrics and translations in a floating overlay with custom effects. Switch to taskbar lyrics to see the live spectrum, adjust volume, select an output, lock or resize lyrics, and check progress on the taskbar app icon.',
     image: `${base}desktop-lyrics-wide.jpg`,
     imageEn: `${base}en/desktop-lyrics-wide.jpg`,
     accent: 'violet',
   },
   {
     id: 6,
-    title: '专业输出与多种背景材质',
-    titleEn: 'Pro Output & Backdrop Materials',
+    title: '高保真输出与曲间过渡',
+    titleEn: 'Hi-Fi Output & Track Transitions',
     content:
-      'WASAPI 独占/共享、ASIO、DoP 与 DSD Native 位流输出，实验性 5.1 与 Atmos HDMI 直通；Mica、Acrylic 等 5 种应用背景材质，配合深浅主题与封面取色。',
+      '支持 WASAPI 独占或共享、ASIO、DoP 与 DSD Native 位流输出。支持普通、无缝、固定交叉淡化和智能过渡，淡化时长可调，适用于兼容的本地与网络混播队列。',
     contentEn:
-      'WASAPI exclusive/shared, ASIO, DoP and DSD Native bitstream output plus experimental 5.1 and Atmos HDMI passthrough; 5 backdrop materials including Mica and Acrylic with dark/light themes and cover tinting.',
-    image: `${base}cover-shader.jpg`,
-    imageEn: `${base}en/cover-shader.jpg`,
+      'Choose WASAPI exclusive or shared mode, ASIO, DoP, or native DSD. Normal, gapless, fixed crossfade, and smart transitions are available, with adjustable crossfade and support for compatible mixed local and remote queues.',
+    image: `${base}audio-output.jpg`,
+    imageEn: `${base}en/audio-output.jpg`,
     accent: 'amber',
   },
 ]
@@ -96,5 +108,5 @@ export const statsData: Stat[] = [
   { value: '15', label: '音频格式', labelEn: 'Audio Formats' },
   { value: '7', label: '着色器背景', labelEn: 'Shader Backgrounds' },
   { value: '13', label: '全局快捷键', labelEn: 'Global Hotkeys' },
-  { value: '5', label: '背景材质', labelEn: 'Backdrop Materials' },
+  { value: '7', label: '界面语言', labelEn: 'Interface Languages' },
 ]

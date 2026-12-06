@@ -8,7 +8,7 @@ const { elementRef, isVisible } = useReveal()
 
 const showcaseImage = computed(() => {
   const base = (import.meta.env.BASE_URL || '/') + 'screenshots/'
-  return `${base}${locale.value === 'en' ? 'en/library-songs' : 'playing-lyrics'}.jpg`
+  return `${base}${locale.value === 'en' ? 'en/playing-lyrics' : 'playing-lyrics'}.jpg`
 })
 </script>
 
@@ -19,8 +19,8 @@ const showcaseImage = computed(() => {
         <img
           :src="showcaseImage"
           :alt="t('home.showcase.window_title')"
-          width="1280"
-          height="800"
+          width="1920"
+          height="1080"
           loading="lazy"
           decoding="async"
           fetchpriority="low"
@@ -102,7 +102,7 @@ const showcaseImage = computed(() => {
     0 0 80px rgba(131, 54, 230, 0.12),
     0 30px 80px rgba(0, 0, 0, 0.5);
   transition: transform var(--duration-base) var(--ease-out);
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
 }
 
 @media (hover: hover) {

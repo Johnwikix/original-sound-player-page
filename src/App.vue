@@ -1,7 +1,23 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterView } from 'vue-router'
+import { useI18n } from 'vue-i18n'
+import { useHead } from '@unhead/vue'
 import AppHeader from './components/layout/AppHeader.vue'
+
+const { t, locale } = useI18n()
+
+useHead(() => ({
+  title: t('site.title'),
+  htmlAttrs: { lang: locale.value === 'zh' ? 'zh-CN' : 'en' },
+  meta: [
+    { name: 'description', content: t('site.description') },
+    { property: 'og:title', content: t('site.title') },
+    { property: 'og:description', content: t('site.description') },
+    { name: 'twitter:title', content: t('site.title') },
+    { name: 'twitter:description', content: t('site.description') },
+  ],
+}))
 
 const reducedMotion = ref(false)
 let mql: MediaQueryList | null = null

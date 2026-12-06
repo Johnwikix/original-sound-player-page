@@ -24,7 +24,7 @@ export const settingsDocs: DocChapter[] = [
     number: '00',
     icon: '🚀',
     titleKey: 'guide.chapters.getting-started.title',
-    introKey: 'guide.chapters.getting_started.intro',
+    introKey: 'guide.chapters.getting-started.intro',
     items: [
       {
         name: '系统要求',
@@ -54,6 +54,24 @@ export const settingsDocs: DocChapter[] = [
           'After launching, add music in several ways: click the "Select Folder" button, drag and drop a folder onto the main window, enable "Folder Watch" in settings for automatic detection, or use "Rescan" to refresh the existing library. Remote libraries can be added by connecting a WebDAV server in settings.',
       },
       {
+        name: '连接网络音源',
+        nameEn: 'Connect a Network Source',
+        type: 'text',
+        description:
+          '在音乐来源中添加 WebDAV、Jellyfin、Navidrome 或飞牛音乐连接，测试连接后保存并扫描。Jellyfin、Navidrome 和飞牛音乐可在同步设置中管理收藏、歌单与播放上报。可导入服务器歌单、配对两端歌单，或将只读歌单保存为本地副本。',
+        descriptionEn:
+          'Add a WebDAV, Jellyfin, Navidrome, or FeiNiu Music connection in Music Sources. Test the connection, then save and scan it. Use Sync settings for favorites, playlists, and play reporting on Jellyfin, Navidrome, and FeiNiu Music. Import server playlists, pair lists, or keep a local copy of a read-only list.',
+      },
+      {
+        name: '导入 CUE 整轨专辑',
+        nameEn: 'Import a CUE Album',
+        type: 'text',
+        description:
+          '将外置 CUE 与整轨音频保存在同一文件夹并扫描。播放器按轨序建立子轨，可单独播放、定位、保存歌词与标签或导出。CUE 也可读取同目录封面。',
+        descriptionEn:
+          'Keep the external CUE sheet and its album image in the same folder, then scan it. The player adds individual tracks in order. Each track can be played, seeked, tagged, given lyrics, or exported separately. Folder artwork is supported.',
+      },
+      {
         name: '开始播放',
         nameEn: 'Start Playing',
         type: 'text',
@@ -67,9 +85,9 @@ export const settingsDocs: DocChapter[] = [
         nameEn: 'Stats & Desktop Lyrics',
         type: 'text',
         description:
-          '侧边栏「统计」页提供收听热力图、时段活跃度与 Top 榜单；播放栏的「词」按钮可开启悬停在桌面上的桌面歌词。',
+          '在侧边栏打开「统计」，可看收听热力图、时段与榜单，也可进入听歌报告，按月或按年查看和导出总结图。播放栏的歌词按钮可切换桌面或任务栏歌词。',
         descriptionEn:
-          'The Stats page in the sidebar offers a listening heatmap, hourly activity and Top charts; the lyrics button on the playback bar toggles the desktop lyrics overlay.',
+          'Open Stats in the sidebar for your heatmap, active hours, and top charts. Open Listening Reports to view or export a monthly or yearly summary. The lyrics button on the playback bar opens the desktop or taskbar lyrics controls.',
       },
     ],
   },
@@ -285,11 +303,13 @@ export const settingsDocs: DocChapter[] = [
           'Off by default. 48 kHz 6-channel E-AC-3 / Atmos HDMI bitstream passthrough on WASAPI exclusive only, requiring a compatible receiver. Volume is controlled on the receiver.',
       },
       {
-        name: '淡入淡出',
-        nameEn: 'Fade In/Out',
-        type: 'toggle',
-        description: '切换歌曲时启用音量淡入淡出效果，使衔接更平滑自然。',
-        descriptionEn: 'Enable volume fade in/out when switching songs for smoother transitions.',
+        name: '曲间过渡',
+        nameEn: 'Track Transitions',
+        type: 'select',
+        description: '选择普通、无缝、固定交叉淡化或智能过渡。交叉淡化时长可调 300–3000 毫秒，兼容的本地与网络曲目可混播，也可在手动下一首时使用。',
+        descriptionEn: 'Choose normal, gapless, fixed crossfade, or smart transitions. Crossfade can be set from 300 to 3,000 ms and applied to manual skips, including compatible mixed local and remote queues.',
+        options: ['普通', '无缝', '固定交叉淡化', '智能'],
+        optionsEn: ['Normal', 'Gapless', 'Fixed crossfade', 'Smart'],
       },
     ],
   },
@@ -300,6 +320,15 @@ export const settingsDocs: DocChapter[] = [
     titleKey: 'guide.chapters.dsp.title',
     introKey: 'guide.chapters.dsp.intro',
     items: [
+      {
+        name: '快速音效',
+        nameEn: 'Quick Sound Presets',
+        type: 'text',
+        description:
+          '在播放栏「更多」中选择音乐厅混响、清晰人声、温暖低频等预设，也可从同一菜单进入均衡器、校正曲线、升频和倍速。',
+        descriptionEn:
+          'Choose Concert Hall reverb, clear vocals, warm bass, and other presets from the playback bar. The same menu opens EQ, correction curves, upsampling, and playback speed controls.',
+      },
       {
         name: 'DSP 总开关',
         nameEn: 'DSP Master Switch',

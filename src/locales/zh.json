@@ -1,12 +1,16 @@
 {
+  "site": {
+    "title": "Sincerus 溯音 · 高保真音乐播放器",
+    "description": "适用于 Windows 的高保真音乐播放器。在同一个曲库里管理本地音乐、WebDAV、Jellyfin、Navidrome 和飞牛音乐，支持 WASAPI 独占、ASIO、DSD、CUE 分轨、HDR 歌词和听歌报告。"
+  },
   "brand": {
-    "name": "原音HQ播放器"
+    "name": "Sincerus 溯音"
   },
   "nav": {
     "home": "首页",
     "guide": "用户指南",
     "faq": "常见问题",
-    "visualization": "可视化工具",
+    "visualization": "映律",
     "download": "下载",
     "lang": "切换语言",
     "open_menu": "打开导航菜单",
@@ -16,38 +20,39 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "为音乐而生的桌面播放器",
-      "title": "原音HQ播放器",
-      "subtitle": "释放你的音乐灵魂。本地与 WebDAV 多源曲库、歌曲版本管理，配合 7 种动态着色器背景、逐字歌词动效与专业 DSP，带来极致的沉浸式聆听体验。",
+      "eyebrow": "Windows 高保真音乐播放器",
+      "title": "Sincerus 溯音",
+      "subtitle": "将本地音乐、NAS 和自建媒体服务器纳入同一个曲库。使用 WASAPI 独占、ASIO 或 DSD 输出，在播放页查看 HDR 逐字歌词。",
       "cta_primary": "前往 Microsoft Store",
       "cta_secondary": "在 GitHub 查看",
-      "scroll": "向下滚动"
+      "scroll": "向下滚动",
+      "rename": "原音 HQ 播放器现已更名为 Sincerus 溯音。"
     },
     "meta": {
       "formats": "音频格式",
       "audio": "ASIO · WASAPI · DSD · 卷积校正"
     },
     "showcase": {
-      "window_title": "原音HQ播放器",
+      "window_title": "Sincerus 溯音",
       "badge1": "微软商店上架",
-      "badge3": "极速体验"
+      "badge3": "1.4.0.0 更新"
     },
     "features": {
       "eyebrow": "核心特性",
-      "title": "为聆听而生",
-      "subtitle": "六大核心能力，覆盖多源曲库管理、歌曲版本、歌词动效、音效校正与听感统计的完整需求。"
+      "title": "高保真播放与曲库管理",
+      "subtitle": "从 CUE 分轨、远程歌单同步，到按设备校正和月度、年度听歌报告。"
     },
     "spectrum": {
       "eyebrow": "配套工具",
-      "title": "音频可视化",
-      "content": "频谱分析与丰富的动态视觉效果完美融合。支持实时音频数据处理，让音乐不仅仅是听觉的盛宴，更是视觉的艺术体验。",
-      "feat1_title": "实时频谱",
-      "feat1_desc": "基于系统音频流的实时频谱分析",
-      "feat2_title": "多款预设",
-      "feat2_desc": "内置多种视觉效果，一键切换",
-      "feat3_title": "低占用",
-      "feat3_desc": "基于 DirectX 硬件加速",
-      "cta_primary": "下载可视化工具",
+      "title": "映律",
+      "content": "系统音频响应、同步歌词与动态壁纸。映律可单独运行，兼容效果支持 HDR10。",
+      "feat1_title": "系统音频响应",
+      "feat1_desc": "通过 WASAPI 环回捕获系统音频。频谱、地形或场景灯光可随音乐变化。",
+      "feat2_title": "同步歌词",
+      "feat2_desc": "支持歌词匹配与逐字显示。辞曲新境提供独立的 GPU 歌词舞台。",
+      "feat3_title": "HDR 与多显示器壁纸",
+      "feat3_desc": "兼容效果支持 HDR10，可为每台显示器选择独立的动态壁纸。",
+      "cta_primary": "下载映律",
       "cta_secondary": "了解更多",
       "now_playing": "正在播放"
     },
@@ -55,14 +60,14 @@
       "eyebrow": "宣传视频",
       "title": "宣传视频",
       "subtitle": "用实机画面剪辑而成，展示播放器的主要界面与播放体验。",
-      "iframe_title": "原音 HQ 播放器 宣传视频 - Bilibili",
+      "iframe_title": "Sincerus 溯音宣传视频",
       "cta_bilibili": "前往 Bilibili 观看"
     }
   },
   "guide": {
     "eyebrow": "使用手册",
     "title": "用户指南",
-    "intro": "完整覆盖原音HQ播放器的全部设置项与功能。无论你是首次安装还是深度玩家，都能在这里找到你需要的信息。",
+    "intro": "了解 Sincerus 溯音的安装、音源接入、播放、歌词和音效设置。",
     "stat": {
       "chapters": "章节",
       "settings": "配置项",
@@ -72,7 +77,7 @@
     "chapters": {
       "getting-started": {
         "title": "快速上手",
-        "intro": "从零开始：系统要求、安装方式、添加音乐库。"
+        "intro": "系统要求、安装、添加音乐来源与 CUE 专辑。"
       },
       "library": {
         "title": "音乐库与歌曲版本",
@@ -80,11 +85,11 @@
       },
       "sources": {
         "title": "音乐源与设备",
-        "intro": "WebDAV 远程音乐源、USB 设备传输与 Last.fm 听歌记录。"
+        "intro": "WebDAV 与媒体服务器、USB 设备传输和 Last.fm 听歌记录。"
       },
       "audio": {
         "title": "音频设置",
-        "intro": "输出设备、缓冲区、DSD 处理、淡入淡出等音频相关配置。"
+        "intro": "选择音频输出、缓冲区、DSD 和曲间过渡。"
       },
       "interface": {
         "title": "界面设置",
@@ -137,33 +142,34 @@
     }
   },
   "visualization": {
-    "eyebrow": "Spectrum Visualization",
-    "title": "音频可视化",
-    "subtitle": "频谱分析与丰富动态视觉效果的完美融合，让音乐成为听觉与视觉的双重艺术体验。",
+    "eyebrow": "Windows 音频可视化与动态壁纸",
+    "title": "映律",
+    "subtitle": "把系统声音、同步歌词和实时渲染结合起来。选择四种可视化效果，以桌面小组件或多显示器动态壁纸的方式使用。",
     "cta_primary": "前往 Microsoft Store",
     "cta_secondary": "在 GitHub 查看",
     "features": {
       "title": "特性一览",
       "f1": {
-        "title": "实时频谱分析",
-        "desc": "基于系统音频流的实时 FFT 分析，提供流畅的频谱可视化效果。"
+        "title": "系统音频响应",
+        "desc": "通过 WASAPI 环回捕获系统音频。频谱、地形或场景灯光可随音乐变化。"
       },
       "f2": {
-        "title": "高性能渲染",
-        "desc": "采用 DirectX 11 / Direct2D 硬件加速渲染，低 CPU 占用。"
+        "title": "同步歌词",
+        "desc": "支持歌词匹配与逐字显示。辞曲新境提供独立的 GPU 歌词舞台。"
       },
       "f3": {
-        "title": "多种视觉风格",
-        "desc": "内置多种视觉预设，包括频谱条、波形、粒子等风格。"
+        "title": "HDR 与多显示器壁纸",
+        "desc": "兼容效果支持 HDR10，可为每台显示器选择独立的动态壁纸。"
       },
       "f4": {
-        "title": "轻量独立",
-        "desc": "独立运行的桌面应用，不依赖主播放器，可单独使用。"
+        "title": "光迹万象",
+        "desc": "在支持 DXR 的设备上使用实时路径追踪场景，搭配节拍响应和同步歌词。"
       }
-    }
+    },
+    "image_alt": "光迹万象的海上邮轮，甲板屏显示同步歌词"
   },
   "footer": {
-    "tagline": "为现代聆听而生的本地音乐播放器。沉浸式界面、极致音质、高度可定制。",
+    "tagline": "Windows 高保真音乐播放器，统一浏览本地曲库与自建媒体服务器。",
     "rights": "保留所有权利",
     "col": {
       "product": "产品",
@@ -172,8 +178,8 @@
       "social": "社区"
     },
     "product": {
-      "main": "原音HQ播放器",
-      "vis": "音频可视化工具"
+      "main": "Sincerus 溯音",
+      "vis": "映律"
     },
     "resource": {
       "guide": "用户指南",

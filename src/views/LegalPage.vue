@@ -7,7 +7,7 @@ import zh from '../data/legal/legal.zh-CN.json'
 import en from '../data/legal/legal.en.json'
 
 const props = defineProps<{ documentId: 'terms' | 'privacy' | 'disclaimer' }>()
-const { locale } = useI18n()
+const { locale, t } = useI18n()
 const isChinese = computed(() => locale.value.startsWith('zh'))
 const bundle = computed(() => (isChinese.value ? zh : en))
 const document = computed(() => bundle.value.documents.find((item) => item.id === props.documentId)!)
@@ -17,7 +17,7 @@ const navigationLabel = computed(() => (isChinese.value ? '法律文件' : 'Lega
 const contentsLabel = computed(() => (isChinese.value ? '本页内容' : 'On this page'))
 const importantLabel = computed(() => (isChinese.value ? '重要条款' : 'Important terms'))
 useHead(() => ({
-  title: `${document.value.title} · OriginalSound HQ`,
+  title: `${document.value.title} · ${t('brand.name')}`,
   meta: [{ name: 'description', content: document.value.summary }],
 }))
 </script>

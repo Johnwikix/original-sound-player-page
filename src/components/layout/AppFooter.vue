@@ -53,7 +53,7 @@ const socialLinks = computed(() => [
       <div class="footer-grid">
         <div class="footer-col footer-brand-col">
           <div class="footer-brand">
-            <img src="/logo.png" alt="OriginalSound HQ" class="brand-logo" width="32" height="32" />
+            <img src="/logo.png" alt="" class="brand-logo" width="32" height="32" />
             <span>{{ t('brand.name') }}</span>
           </div>
           <p class="footer-tagline">{{ t('footer.tagline') }}</p>

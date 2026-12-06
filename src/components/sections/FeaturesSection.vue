@@ -209,7 +209,7 @@ const features = computed(() =>
   width: 100%;
   height: 100%;
   display: block;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .feature-amber .feature-image-frame {

@@ -1,10 +1,16 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
+import { useHead } from '@unhead/vue'
 import PageLayout from '../components/layout/PageLayout.vue'
 import GlowButton from '../components/ui/GlowButton.vue'
 import SpectrumBars from '../components/ui/SpectrumBars.vue'
 
 const { t } = useI18n()
+
+useHead(() => ({
+  title: `${t('visualization.title')} · ${t('brand.name')}`,
+  meta: [{ name: 'description', content: t('visualization.subtitle') }],
+}))
 </script>
 
 <template>
@@ -17,6 +23,7 @@ const { t } = useI18n()
         </div>
         <div class="viz-hero-inner">
           <div class="viz-eyebrow">{{ t('visualization.eyebrow') }}</div>
+          <img class="viz-logo" src="/lightrhymes.png" alt="" width="96" height="96" />
           <h2 class="viz-title">{{ t('visualization.title') }}</h2>
           <p class="viz-subtitle">{{ t('visualization.subtitle') }}</p>
 
@@ -45,10 +52,10 @@ const { t } = useI18n()
         <div class="viz-container">
           <div class="viz-image-frame">
             <img
-              src="https://store-images.s-microsoft.com/image/apps.53500.14251122581188954.3f2cb392-8351-43be-862f-9c8d47c72a76.8d1b8b95-c774-4bdc-b4c7-6ec91ea776fb"
-              :alt="t('visualization.title')"
-              width="1280"
-              height="720"
+              src="/screenshots/lightrhymes-rayscape.jpg"
+              :alt="t('visualization.image_alt')"
+              width="1920"
+              height="1080"
               loading="lazy"
               decoding="async"
             />
@@ -135,6 +142,11 @@ const { t } = useI18n()
 </template>
 
 <style scoped>
+.viz-logo {
+  display: block;
+  margin: var(--space-3) auto;
+}
+
 .viz-page {
   width: 100%;
 }

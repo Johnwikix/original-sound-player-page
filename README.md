@@ -1,53 +1,25 @@
-# 原音HQ播放器
+# Sincerus 溯音官网
 
-> **释放你的音乐灵魂，一款为现代简洁而生的本地音乐播放器，带来极致的沉浸式体验。**
+原音 HQ 播放器现已更名为 **Sincerus 溯音**。这是播放器及映律（LightRhymes）的中英文产品网站，包含功能介绍、使用指南、常见问题和应用随附的法律文件。
 
-**[点击此处访问产品介绍页]([Original HQ Sound Player](https://johnwikix.github.io/original-sound-player-page))**
+- [产品官网](https://johnwikix.github.io/original-sound-player-page/)
+- [播放器项目](https://github.com/Johnwikix/original-sound-hq-player)
+- [映律项目](https://github.com/Johnwikix/SpectrumVisualization)
 
-------
+## Sincerus 溯音 1.4.0.0
 
-## 🚀 产品简介
+在同一个曲库里播放本地音乐、WebDAV 和来自 Jellyfin、Navidrome 或飞牛音乐的曲目。Sincerus 支持 WASAPI 独占、ASIO、DSD 位流输出和按设备绑定的 FIR 卷积校正。
 
-**原音HQ播放器** 是一款专注于本地音乐播放的桌面应用，旨在为音乐爱好者提供纯粹、高品质的聆听享受。我们摒弃了臃肿的功能，回归音乐本身，通过精心设计的现代化界面和对高保真音质的极致追求，让你的每一次播放都成为一场沉浸式的艺术之旅。
+本次功能介绍补充媒体服务器收藏、歌单和播放同步，本地 CUE 专辑分轨播放与导出，HDR 播放页、快速音效，以及月度、年度听歌报告和任务栏进度。
 
-## ✨ 主要特色
+可以给同一首歌归组、切换首选版本，或把音乐及匹配的歌词发送到安卓设备和 Walkman。WebDAV 支持音频缓存，已完整缓存的歌曲可离线播放。
 
-### 1. 沉浸式的现代界面
+## 映律
 
-- **流畅的交互体验**：精心设计的 UI，操作直观简洁。
-- **个性化主题**：支持多种 **亚克力效果** 和 **完全自定义模式**，让你的播放器独一无二。
+映律响应系统音频，可显示同步歌词并作为多显示器的动态壁纸。四种可视化效果包括频谱、地形、GPU 歌词舞台和支持 DXR 的光迹万象场景。
 
-### 2. 掌控你的音乐库
+使用中遇到问题可提交 [GitHub Issue](https://github.com/Johnwikix/original-sound-hq-player/issues)。
 
-- **智能管理**：自动扫描并整理本地音乐文件。
-- **丰富的管理功能**：轻松按专辑、艺术家或文件夹浏览，支持元数据编辑、自动匹配歌词和歌曲封面。
-- **多源曲库**：接入 WebDAV 服务器（NAS、Alist/OpenList 等），与本地音乐同库管理并可离线缓存。
-- **歌曲版本管理**：同一首歌的多个文件自动归组，可设首选、拆分或移除缺失版本。
-- **随身携带**：把音乐连同原文、翻译与音译歌词发送到安卓手机或 Walkman。
+## 本地开发
 
-### 3. 极致音质体验
-
-- **多格式支持**：兼容 flac、wav、mp3、dsf、ape、m4a、wmv、aiff、oga 等多种主流和无损音频格式。
-- **高保真还原**：内置 **均衡器** 和 **WASAPI 独占模式**，确保声音输出的纯净性，还原音乐最本真的细节。
-
-------
-
-## 📦 下载与安装
-
-**原音HQ播放器** 已上架 Microsoft Store，推荐通过官方商店获取，以确保最佳的安装和更新体验。
-
-<p align="center">
-  <a href="https://apps.microsoft.com/detail/9NFW1RPPT999?referrer=appbadge&mode=direct">
-	<img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200"/>
-  </a>
-</p>
-
-------
-
-## 💖 贡献与支持
-
-如果你喜欢 **原音HQ播放器**，可以通过以下方式支持我们：
-
-- **⭐ Star** 本仓库，让我们知道你的喜爱！
-- **向我们提供反馈**：如果你在使用过程中遇到任何问题或有好的建议，欢迎提出 [Issue](https://github.com/Johnwikix/original-sound-hq-player/issues)。
-- **分享给你的朋友**：让更多人了解和使用这款播放器。
+安装依赖后，运行 `npm run dev` 预览。运行 `npm run build` 做类型检查，并将站点和 SPA 的 `404.html` 入口生成到 `docs/`。

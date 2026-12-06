@@ -1,12 +1,16 @@
 {
+  "site": {
+    "title": "Sincerus — Hi‑Fi Music Player",
+    "description": "A Windows hi-fi music player for local music, WebDAV, Jellyfin, Navidrome, and FeiNiu Music. Supports WASAPI exclusive mode, ASIO, DSD, CUE albums, HDR lyrics, and listening reports."
+  },
   "brand": {
-    "name": "OriginalSound HQ"
+    "name": "Sincerus"
   },
   "nav": {
     "home": "Home",
     "guide": "User Guide",
     "faq": "FAQ",
-    "visualization": "Visualization",
+    "visualization": "LightRhymes",
     "download": "Download",
     "lang": "Switch language",
     "open_menu": "Open navigation menu",
@@ -16,38 +20,39 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "A desktop player built for music",
-      "title": "OriginalSound HQ Player",
-      "subtitle": "Unleash your musical soul. Local and WebDAV libraries, song version management, seven dynamic shader backgrounds, word-by-word lyric animations, and professional DSP come together for the ultimate immersive listening experience.",
+      "eyebrow": "Hi-fi music player for Windows",
+      "title": "Sincerus",
+      "subtitle": "Bring local files, NAS libraries, and music servers into one collection. Choose WASAPI exclusive mode, ASIO, or DSD output, and follow synced lyrics in HDR.",
       "cta_primary": "Get on Microsoft Store",
       "cta_secondary": "View on GitHub",
-      "scroll": "Scroll down"
+      "scroll": "Scroll down",
+      "rename": "OriginalSound HQ Player is now Sincerus."
     },
     "meta": {
       "formats": "Audio Formats",
       "audio": "ASIO · WASAPI · DSD · Convolution"
     },
     "showcase": {
-      "window_title": "OriginalSound HQ",
+      "window_title": "Sincerus",
       "badge1": "On Microsoft Store",
-      "badge3": "Lightning fast"
+      "badge3": "1.4.0.0 update"
     },
     "features": {
       "eyebrow": "Core features",
-      "title": "Built for listening",
-      "subtitle": "Six core capabilities covering multi-source libraries, song versions, lyric motion, DSP correction, and listening statistics."
+      "title": "Hi-fi playback and library tools",
+      "subtitle": "Play CUE albums, sync server playlists, tune individual output devices, and review monthly and yearly listening reports."
     },
     "spectrum": {
       "eyebrow": "Companion tool",
-      "title": "Audio Visualization",
-      "content": "Spectrum analysis meets rich dynamic visual effects. Real-time audio processing turns music into both an auditory and visual art experience.",
-      "feat1_title": "Realtime spectrum",
-      "feat1_desc": "Realtime spectrum analysis from system audio stream",
-      "feat2_title": "Multiple presets",
-      "feat2_desc": "Built-in visual styles, switch with one click",
-      "feat3_title": "Low footprint",
-      "feat3_desc": "Powered by DirectX hardware acceleration",
-      "cta_primary": "Get the visualizer",
+      "title": "LightRhymes",
+      "content": "Audio-reactive visuals, synced lyrics, and live wallpapers. LightRhymes runs on its own and supports HDR10 in compatible effects.",
+      "feat1_title": "System audio response",
+      "feat1_desc": "WASAPI loopback captures system audio so spectra, terrain, or scene lighting can react to the music.",
+      "feat2_title": "Synced lyrics",
+      "feat2_desc": "Match and follow time-synced lyrics. Folia provides a dedicated GPU-rendered lyric stage.",
+      "feat3_title": "HDR and multi-display wallpapers",
+      "feat3_desc": "Compatible effects support HDR10. Choose a different live wallpaper for each display.",
+      "cta_primary": "Get LightRhymes",
       "cta_secondary": "Learn more",
       "now_playing": "Now Playing"
     },
@@ -55,14 +60,14 @@
       "eyebrow": "Promotional video",
       "title": "Promotional video",
       "subtitle": "Edited from real captures to showcase the main UI and the playback experience.",
-      "iframe_title": "OriginalSound HQ Player promo - Bilibili",
+      "iframe_title": "Sincerus promotional video",
       "cta_bilibili": "Watch on Bilibili"
     }
   },
   "guide": {
     "eyebrow": "Manual",
     "title": "User Guide",
-    "intro": "Complete coverage of every setting and feature in OriginalSound HQ. Whether you're installing for the first time or a power user, you'll find what you need here.",
+    "intro": "Learn to install Sincerus, connect music sources, and configure playback, lyrics, and audio effects.",
     "stat": {
       "chapters": "Chapters",
       "settings": "Settings",
@@ -72,7 +77,7 @@
     "chapters": {
       "getting-started": {
         "title": "Getting Started",
-        "intro": "From scratch: system requirements, installation, and adding your music library."
+        "intro": "System requirements, installation, music sources, and CUE albums."
       },
       "library": {
         "title": "Library & Song Versions",
@@ -80,11 +85,11 @@
       },
       "sources": {
         "title": "Music Sources & Devices",
-        "intro": "WebDAV remote sources, USB device transfers, and Last.fm scrobbling."
+        "intro": "WebDAV, music servers, USB device transfers, and Last.fm scrobbling."
       },
       "audio": {
         "title": "Audio Settings",
-        "intro": "Output devices, buffer size, DSD handling, fade in/out, and other audio options."
+        "intro": "Choose audio output, buffer size, DSD handling, and track transitions."
       },
       "interface": {
         "title": "Interface",
@@ -137,33 +142,34 @@
     }
   },
   "visualization": {
-    "eyebrow": "Spectrum Visualization",
-    "title": "Audio Visualization",
-    "subtitle": "Spectrum analysis meets rich dynamic visual effects, turning music into both an auditory and visual art experience.",
+    "eyebrow": "Windows audio visualization and live wallpapers",
+    "title": "LightRhymes",
+    "subtitle": "Combine system audio, synced lyrics, and real-time rendering. Choose from four visualization effects and use them as widgets or live wallpapers across displays.",
     "cta_primary": "Get on Microsoft Store",
     "cta_secondary": "View on GitHub",
     "features": {
       "title": "Features",
       "f1": {
-        "title": "Realtime Spectrum",
-        "desc": "Real-time FFT analysis on the system audio stream with smooth spectrum visualization."
+        "title": "System audio response",
+        "desc": "WASAPI loopback captures system audio so spectra, terrain, or scene lighting can react to the music."
       },
       "f2": {
-        "title": "High-performance",
-        "desc": "Hardware-accelerated rendering via DirectX 11 / Direct2D with low CPU footprint."
+        "title": "Synced lyrics",
+        "desc": "Match and follow time-synced lyrics. Folia provides a dedicated GPU-rendered lyric stage."
       },
       "f3": {
-        "title": "Multiple styles",
-        "desc": "Built-in visual presets including spectrum bars, waveforms, and particle effects."
+        "title": "HDR and multi-display wallpapers",
+        "desc": "Compatible effects support HDR10. Choose a different live wallpaper for each display."
       },
       "f4": {
-        "title": "Lightweight & standalone",
-        "desc": "Runs independently of the main player. Can be used on its own."
+        "title": "Rayscape",
+        "desc": "On DXR-capable hardware, run real-time path-traced scenes with beat-reactive details and synced lyrics."
       }
-    }
+    },
+    "image_alt": "The Rayscape cruise ship with synced lyrics on its deck screen"
   },
   "footer": {
-    "tagline": "A modern local music player built for listening. Immersive UI, ultimate sound quality, fully customizable.",
+    "tagline": "Hi-fi playback on Windows for local libraries and self-hosted music servers.",
     "rights": "All rights reserved",
     "col": {
       "product": "Product",
@@ -172,8 +178,8 @@
       "social": "Community"
     },
     "product": {
-      "main": "OriginalSound HQ",
-      "vis": "Spectrum Visualization"
+      "main": "Sincerus",
+      "vis": "LightRhymes"
     },
     "resource": {
       "guide": "User Guide",

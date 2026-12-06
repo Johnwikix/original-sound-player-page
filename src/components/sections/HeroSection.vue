@@ -30,6 +30,7 @@ onMounted(() => {
       <h2 class="hero-title" ref="title">{{ t('home.hero.title') }}</h2>
 
       <p class="hero-subtitle">{{ t('home.hero.subtitle') }}</p>
+      <p class="hero-rename">{{ t('home.hero.rename') }}</p>
 
       <div class="hero-cta">
         <GlowButton
@@ -127,6 +128,12 @@ onMounted(() => {
 </template>
 
 <style scoped>
+.hero-rename {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin: 0;
+}
+
 .hero-section {
   position: relative;
   min-height: 100dvh;
