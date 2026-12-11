@@ -4,7 +4,7 @@
     "description": "Sincerus 溯音与 LightRhymes 映律的官方站点。Sincerus 是 Windows 上的高保真音乐播放器。LightRhymes 是动态壁纸应用，把 DXR 实时路径追踪、同步歌词和音频响应放进同一个场景。"
   },
   "brand": {
-    "studio": "Sennpei Studio",
+    "studio": "Sennpai Studio",
     "sincerus": "Sincerus 溯音",
     "lightrhymes": "LightRhymes 映律",
     "short": "Sincerus · LightRhymes"
@@ -24,7 +24,7 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "Sennpei Studio · 两款 Windows 应用",
+      "eyebrow": "Sennpai Studio · 两款 Windows 应用",
       "title": "音乐播放器与动态壁纸",
       "subtitle": "Sincerus 溯音是 Windows 上的音乐播放器，LightRhymes 映律是动态壁纸应用。两款应用互不依赖；装在同一台电脑上时，LightRhymes 会读取 Sincerus 的歌词设置。",
       "scroll": "向下滚动"

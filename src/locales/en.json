@@ -4,7 +4,7 @@
     "description": "The official site for Sincerus and LightRhymes. Sincerus is a hi-fi music player for Windows. LightRhymes is a live wallpaper app that puts DXR real-time path tracing, synchronized lyrics and audio reactivity in the same scene."
   },
   "brand": {
-    "studio": "Sennpei Studio",
+    "studio": "Sennpai Studio",
     "sincerus": "Sincerus",
     "lightrhymes": "LightRhymes",
     "short": "Sincerus · LightRhymes"
@@ -24,7 +24,7 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "Sennpei Studio · Two Windows apps",
+      "eyebrow": "Sennpai Studio · Two Windows apps",
       "title": "A music player and a live wallpaper",
       "subtitle": "Sincerus is a music player for Windows. LightRhymes is a live wallpaper app. Neither depends on the other; when both are installed on the same PC, LightRhymes reads Sincerus's lyric settings.",
       "scroll": "Scroll down"
