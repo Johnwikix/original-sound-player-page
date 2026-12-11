@@ -1,9 +1,10 @@
 :root {
   /* ============ Background ============ */
   --bg-base: #050507;
-  --bg-elevated: #0d0d12;
+  --bg-elevated: #0c0c11;
   --bg-overlay: #14141a;
-  --bg-glass: rgba(20, 20, 26, 0.6);
+  --bg-glass: rgba(18, 18, 24, 0.62);
+  --bg-sunken: #030305;
 
   /* ============ Text ============ */
   --text-primary: #ffffff;
@@ -19,12 +20,22 @@
   --accent-2-soft: rgba(6, 182, 212, 0.15);
   --accent-violet: #b48cff;
 
+  /* Active product theme. Overridden by [data-product] on a page root. */
+  --brand: #8336e6;
+  --brand-bright: #a66bff;
+  --brand-deep: #5e1bb8;
+  --brand-soft: rgba(131, 54, 230, 0.14);
+  --brand-border: rgba(131, 54, 230, 0.32);
+  --brand-glow: rgba(131, 54, 230, 0.16);
+  --brand-rgb: 131, 54, 230;
+
   /* ============ Border ============ */
   --border-subtle: rgba(255, 255, 255, 0.06);
   --border-default: rgba(255, 255, 255, 0.1);
   --border-strong: rgba(255, 255, 255, 0.18);
 
   /* ============ Radius ============ */
+  --r-xs: 6px;
   --r-sm: 8px;
   --r-md: 16px;
   --r-lg: 24px;
@@ -35,8 +46,7 @@
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 16px 60px rgba(0, 0, 0, 0.5);
-  --shadow-glow: 0 0 60px rgba(131, 54, 230, 0.15);
-  --shadow-glow-2: 0 0 60px rgba(6, 182, 212, 0.12);
+  --shadow-frame: 0 30px 80px rgba(0, 0, 0, 0.55);
 
   /* ============ Spacing ============ */
   --space-1: 4px;
@@ -48,9 +58,11 @@
   --space-7: 48px;
   --space-8: 64px;
   --space-9: 96px;
+  --space-10: 128px;
 
   /* ============ Layout ============ */
-  --container-max: 1280px;
+  --container-max: 1240px;
+  --container-narrow: 880px;
   --header-height: 64px;
   --sidebar-width: 260px;
 
@@ -67,6 +79,17 @@
   --duration-fast: 150ms;
   --duration-base: 300ms;
   --duration-slow: 600ms;
+}
+
+/* Product-scoped theme. The LightRhymes pages carry data-product="lightrhymes". */
+[data-product='lightrhymes'] {
+  --brand: #06b6d4;
+  --brand-bright: #4fd8ee;
+  --brand-deep: #0a7f95;
+  --brand-soft: rgba(6, 182, 212, 0.14);
+  --brand-border: rgba(6, 182, 212, 0.32);
+  --brand-glow: rgba(6, 182, 212, 0.16);
+  --brand-rgb: 6, 182, 212;
 }
 
 *,
@@ -117,12 +140,19 @@ button {
   color: inherit;
 }
 
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
 :focus {
   outline: none;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -130,6 +160,11 @@ button {
 button:focus:not(:focus-visible),
 a:focus:not(:focus-visible) {
   outline: none;
+}
+
+::selection {
+  background-color: var(--brand);
+  color: var(--bg-base);
 }
 
 .skip-link {
@@ -158,18 +193,7 @@ a:focus:not(:focus-visible) {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-img,
-video {
-  display: block;
-  max-width: 100%;
-  height: auto;
-}
-
-::selection {
-  background-color: var(--accent);
-  color: var(--bg-base);
-}
-
+/* ============ Scrollbar ============ */
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;

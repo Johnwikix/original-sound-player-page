@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import type { DocChapter, SettingItem } from '../../data/settingsDocs'
+import type { LocalizedChapter } from '../../data/docTypes'
 
-const props = defineProps<{
-  chapters: DocChapter[]
+defineProps<{
+  chapters: LocalizedChapter[]
   activeKey: string
 }>()
 
@@ -12,81 +11,28 @@ const emit = defineEmits<{
   (e: 'select', key: string): void
 }>()
 
-const { locale, t } = useI18n()
-
-const typeLabel = (type: SettingItem['type']) => {
-  if (locale.value === 'en') {
-    switch (type) {
-      case 'select':
-        return 'Select'
-      case 'toggle':
-        return 'Toggle'
-      case 'number':
-        return 'Number'
-      case 'slider':
-        return 'Slider'
-      case 'text':
-        return 'Text'
-      case 'color':
-        return 'Color'
-      case 'shortcut':
-        return 'Shortcut'
-      case 'radio':
-        return 'Radio'
-      default:
-        return type
-    }
-  }
-  switch (type) {
-    case 'select':
-      return '下拉'
-    case 'toggle':
-      return '开关'
-    case 'number':
-      return '数值'
-    case 'slider':
-      return '滑块'
-    case 'text':
-      return '文本'
-    case 'color':
-      return '颜色'
-    case 'shortcut':
-      return '快捷键'
-    case 'radio':
-      return '单选'
-    default:
-      return type
-  }
-}
-
-const localizedChapters = computed(() =>
-  props.chapters.map((c) => ({
-    ...c,
-    title: c.titleKey,
-  })),
-)
+const { t } = useI18n()
 </script>
 
 <template>
   <aside class="doc-sidebar">
     <div class="sidebar-header">
-      <div class="sidebar-eyebrow">{{ locale === 'en' ? 'Contents' : '目录' }}</div>
-      <div class="sidebar-title">{{ locale === 'en' ? 'User Guide' : '使用指南' }}</div>
+      <div class="sidebar-eyebrow">{{ t('guide.sidebar.contents') }}</div>
+      <div class="sidebar-title">{{ t('guide.sidebar.title') }}</div>
     </div>
 
     <nav class="sidebar-nav" aria-label="Guide chapters">
       <button
-        v-for="chapter in localizedChapters"
+        v-for="chapter in chapters"
         :key="chapter.key"
         class="sidebar-item"
         :class="{ active: activeKey === chapter.key }"
         :aria-current="activeKey === chapter.key ? 'location' : undefined"
-        :title="t(chapter.titleKey)"
+        :title="chapter.title"
         @click="emit('select', chapter.key)"
       >
         <span class="item-number" aria-hidden="true">{{ chapter.number }}</span>
-        <span class="item-icon" aria-hidden="true">{{ chapter.icon }}</span>
-        <span class="item-title">{{ t(chapter.titleKey) }}</span>
+        <span class="item-title">{{ chapter.title }}</span>
       </button>
     </nav>
   </aside>
@@ -162,8 +108,8 @@ const localizedChapters = computed(() =>
 }
 
 .sidebar-item.active {
-  background: var(--accent-soft);
-  border-color: rgba(131, 54, 230, 0.3);
+  background: var(--brand-soft);
+  border-color: var(--brand-border);
 }
 
 .item-number {
@@ -176,12 +122,7 @@ const localizedChapters = computed(() =>
 }
 
 .sidebar-item.active .item-number {
-  color: var(--accent);
-}
-
-.item-icon {
-  font-size: 16px;
-  flex-shrink: 0;
+  color: var(--brand-bright);
 }
 
 .item-title {
@@ -207,6 +148,7 @@ const localizedChapters = computed(() =>
     padding: 0;
     margin-bottom: var(--space-5);
   }
+
   .sidebar-nav {
     flex-direction: row;
     overflow-x: auto;
@@ -216,19 +158,16 @@ const localizedChapters = computed(() =>
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
+
   .sidebar-nav::-webkit-scrollbar {
     display: none;
   }
+
   .sidebar-item {
     flex: 0 0 auto;
     min-width: 132px;
-    max-width: 200px;
+    max-width: 220px;
     scroll-snap-align: start;
-  }
-  .item-title {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 }
 </style>

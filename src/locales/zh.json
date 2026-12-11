@@ -1,16 +1,20 @@
 {
   "site": {
-    "title": "Sincerus 溯音 · 高保真音乐播放器",
-    "description": "适用于 Windows 的高保真音乐播放器。在同一个曲库里管理本地音乐、WebDAV、Jellyfin、Navidrome 和飞牛音乐，支持 WASAPI 独占、ASIO、DSD、CUE 分轨、HDR 歌词和听歌报告。"
+    "title": "Sincerus 溯音 & LightRhymes 映律 · 官方站点",
+    "description": "Sincerus 溯音与 LightRhymes 映律的官方站点。Sincerus 是 Windows 上的高保真音乐播放器。LightRhymes 是动态壁纸应用，把 DXR 实时路径追踪、同步歌词和音频响应放进同一个场景。"
   },
   "brand": {
-    "name": "Sincerus 溯音"
+    "studio": "Sennpei Studio",
+    "sincerus": "Sincerus 溯音",
+    "lightrhymes": "LightRhymes 映律",
+    "short": "Sincerus · LightRhymes"
   },
   "nav": {
     "home": "首页",
-    "guide": "用户指南",
+    "sincerus": "Sincerus 溯音",
+    "lightrhymes": "LightRhymes 映律",
+    "guide": "使用指南",
     "faq": "常见问题",
-    "visualization": "映律",
     "download": "下载",
     "lang": "切换语言",
     "open_menu": "打开导航菜单",
@@ -20,41 +24,52 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "Windows 高保真音乐播放器",
-      "title": "Sincerus 溯音",
-      "subtitle": "将本地音乐、NAS 和自建媒体服务器纳入同一个曲库。使用 WASAPI 独占、ASIO 或 DSD 输出，在播放页查看 HDR 逐字歌词。",
-      "cta_primary": "前往 Microsoft Store",
-      "cta_secondary": "在 GitHub 查看",
-      "scroll": "向下滚动",
-      "rename": "原音 HQ 播放器现已更名为 Sincerus 溯音。"
+      "eyebrow": "Sennpei Studio · 两款 Windows 应用",
+      "title": "音乐播放器与动态壁纸",
+      "subtitle": "Sincerus 溯音是 Windows 上的音乐播放器，LightRhymes 映律是动态壁纸应用。两款应用互不依赖；装在同一台电脑上时，LightRhymes 会读取 Sincerus 的歌词设置。",
+      "scroll": "向下滚动"
     },
-    "meta": {
-      "formats": "音频格式",
-      "audio": "ASIO · WASAPI · DSD · 卷积校正"
+    "products": {
+      "sincerus": {
+        "tag": "高保真音乐播放器",
+        "desc": "本地音乐、WebDAV、Jellyfin、Navidrome 和飞牛音乐都放在同一个曲库里。输出支持 WASAPI 独占、ASIO 和 DSD 位流，另有 CUE 分轨和按设备绑定的卷积校正。",
+        "meta": "ASIO · WASAPI · DSD · 卷积校正",
+        "cta": "了解 Sincerus"
+      },
+      "lightrhymes": {
+        "tag": "音频可视化与动态壁纸",
+        "desc": "它读取系统声音和同步歌词，实时渲染成画面。共四种可视化效果，支持 HDR10 和多显示器动态壁纸，其中光迹万象使用 DXR 实时路径追踪。",
+        "meta": "四种效果 · HDR10 · 多显示器壁纸",
+        "cta": "了解 LightRhymes"
+      },
+      "store": "Microsoft Store",
+      "github": "GitHub"
     },
-    "showcase": {
-      "window_title": "Sincerus 溯音",
-      "badge1": "微软商店上架",
-      "badge3": "1.4.0.0 更新"
+    "synergy": {
+      "eyebrow": "协同工作",
+      "title": "两款应用如何配合",
+      "subtitle": "两款应用通过 Windows 的系统媒体通道交换信息，不需要额外配置。",
+      "s1_title": "Sincerus 溯音播放",
+      "s1_desc": "播放器公开当前曲目、封面与播放进度，并按你的设置准备好歌词与时间偏移。",
+      "s2_title": "LightRhymes 映律捕获",
+      "s2_desc": "通过 WASAPI 环回获取系统音频，从 SMTC 读取曲目信息，所以任何播放器都能作为它的音源。",
+      "s3_title": "歌词只读共享",
+      "s3_desc": "LightRhymes 按 Sincerus 的设置只读获取歌词，匹配不到时再查找本地缓存与在线来源。",
+      "s4_title": "渲染到屏幕",
+      "s4_desc": "在桌面小组件或多显示器壁纸上呈现频谱、歌词舞台或路径追踪场景。",
+      "note": "LightRhymes 不依赖 Sincerus：任何公开系统媒体信息的播放器都可以使用它。"
     },
-    "features": {
-      "eyebrow": "核心特性",
-      "title": "高保真播放与曲库管理",
-      "subtitle": "从 CUE 分轨、远程歌单同步，到按设备校正和月度、年度听歌报告。"
+    "sincerus": {
+      "eyebrow": "Sincerus 溯音",
+      "title": "音源、输出与歌词设置",
+      "subtitle": "支持 CUE 分轨、远程歌单同步、按设备校正，以及月度与年度听歌报告。",
+      "cta": "查看全部功能"
     },
-    "spectrum": {
-      "eyebrow": "配套工具",
-      "title": "映律",
-      "content": "系统音频响应、同步歌词与动态壁纸。映律可单独运行，兼容效果支持 HDR10。",
-      "feat1_title": "系统音频响应",
-      "feat1_desc": "通过 WASAPI 环回捕获系统音频。频谱、地形或场景灯光可随音乐变化。",
-      "feat2_title": "同步歌词",
-      "feat2_desc": "支持歌词匹配与逐字显示。辞曲新境提供独立的 GPU 歌词舞台。",
-      "feat3_title": "HDR 与多显示器壁纸",
-      "feat3_desc": "兼容效果支持 HDR10，可为每台显示器选择独立的动态壁纸。",
-      "cta_primary": "下载映律",
-      "cta_secondary": "了解更多",
-      "now_playing": "正在播放"
+    "lightrhymes": {
+      "eyebrow": "LightRhymes 映律",
+      "title": "四种可视化效果与动态壁纸",
+      "subtitle": "四种可视化效果，同步歌词与实时音频响应，支持 HDR10 和多显示器动态壁纸。",
+      "cta": "查看全部功能"
     },
     "video": {
       "eyebrow": "宣传视频",
@@ -64,16 +79,132 @@
       "cta_bilibili": "前往 Bilibili 观看"
     }
   },
+  "sincerus": {
+    "eyebrow": "Windows 高保真音乐播放器",
+    "title": "Sincerus 溯音",
+    "tagline": "Windows 上的高保真音乐播放器",
+    "subtitle": "本地音乐、NAS 和自建音乐服务器上的收藏，都在同一个曲库里播放。输出可以选 WASAPI 独占、ASIO 或 DSD，播放页显示 HDR 逐字歌词。",
+    "rename": "原音 HQ 播放器现已更名为 Sincerus 溯音。",
+    "cta_primary": "前往 Microsoft Store",
+    "cta_secondary": "在 GitHub 查看",
+    "cta_guide": "阅读使用指南",
+    "cta_faq": "查看常见问题",
+    "showcase_alt": "Sincerus 溯音的播放页与逐字歌词",
+    "badges": {
+      "store": "微软商店上架",
+      "version": "1.4.0.0 更新"
+    },
+    "meta": {
+      "formats": "音频格式",
+      "audio": "ASIO · WASAPI · DSD · 卷积校正"
+    },
+    "features": {
+      "eyebrow": "核心特性",
+      "title": "高保真播放与曲库管理",
+      "subtitle": "支持 CUE 分轨、远程歌单同步、按设备校正，以及月度与年度听歌报告。"
+    },
+    "pricing": {
+      "title": "免费试用与完整版",
+      "body": "Microsoft Store 版可以免费试用全部功能，试用时长以商店页面为准。试用结束后一次性购买完整版就能继续用。从 GitHub Release 下载的版本仍可播放本地音乐。自行构建的版本也一样。基础播放、十段均衡器、响度归一化、统一前级增益、声道和耳机效果等 DSP 功能照样免费。",
+      "full_title": "完整版解锁",
+      "full": [
+        "卷积校正：曲线编辑器、WAV 脉冲响应（IR）导入、按输出设备绑定与预设管理",
+        "DSD 位流输出：DoP 与 DSD Native",
+        "5.1 多声道 PCM 输出",
+        "Atmos（E-AC-3/JOC）HDMI 位流直通（需兼容接收设备）"
+      ],
+      "note": "受限期间你的原有设置不会被修改或清除；完成购买后原设置自动恢复生效。非 Microsoft Store 渠道的版本无法通过商店确认许可，如需完整版功能请通过 Microsoft Store 获取。"
+    },
+    "stats": {
+      "formats": "音频格式",
+      "shaders": "着色器背景",
+      "hotkeys": "全局快捷键",
+      "langs": "界面语言"
+    },
+    "related": {
+      "title": "搭配 LightRhymes 映律",
+      "body": "LightRhymes 映律读取 Sincerus 溯音的歌词设置，把正在播放的音乐变成桌面小组件或动态壁纸。",
+      "cta": "了解 LightRhymes 映律"
+    }
+  },
+  "lightrhymes": {
+    "eyebrow": "Windows 音频可视化与动态壁纸",
+    "title": "LightRhymes 映律",
+    "tagline": "Windows 上的音频可视化与动态壁纸应用",
+    "subtitle": "这是第一款 Windows 动态壁纸应用，原生 DXR 实时路径追踪、同步歌词和实时音频响应都放在同一个场景里。用 WinUI 3 / Win2D / D3D12 / ComputeSharp 写成。",
+    "cta_primary": "前往 Microsoft Store",
+    "cta_secondary": "在 GitHub 查看",
+    "cta_guide": "阅读使用指南",
+    "cta_faq": "查看常见问题",
+    "hero_alt": "光迹万象的海上邮轮在晴夜亮起舷窗，甲板屏显示同步歌词",
+    "meta": {
+      "effects": "四种可视化效果",
+      "hdr": "HDR10 · 80–4000 nit",
+      "wallpaper": "多显示器动态壁纸"
+    },
+    "effects": {
+      "eyebrow": "四种可视化效果",
+      "title": "频谱小组件、歌词舞台与路径追踪场景",
+      "subtitle": "每个窗口独立选择效果，并各自保存画质、位置与外观。"
+    },
+    "rayscape": {
+      "eyebrow": "光迹万象 · Rayscape",
+      "title": "硬件路径追踪的立体场景",
+      "subtitle": "四套布景可以手动选，也可以按歌曲自动切换。街区里有车辆、发光招牌、雨地积水和玻璃反射。邮轮的船体随波浪起伏，甲板上有一块歌词屏。两舷客舱的窗格会跟着频谱点亮。",
+      "specs_title": "规格"
+    },
+    "folia": {
+      "eyebrow": "辞曲新境 · Folia",
+      "title": "17 种歌词模式的 GPU 舞台",
+      "subtitle": "5 种动态背景与 5 种封面滤镜，支持封面配色与预设主题、长音节强调色，以及舞台字体、缩放和字重设置。"
+    },
+    "gallery": {
+      "eyebrow": "实机画面",
+      "title": "OBS 实录的 1920×1080 静帧",
+      "note": "HDR 画面已转换为 SDR 供网页查看。"
+    },
+    "capabilities": {
+      "eyebrow": "底层能力",
+      "title": "歌词、字形、画质与窗口",
+      "subtitle": "所有效果共用一条输出流水线与一套设置体系。"
+    },
+    "windows": {
+      "title": "多窗口、壁纸与托盘",
+      "image_alt": "窗口管理页，显示两个可视化窗口及小组件与壁纸模式切换",
+      "p1": "从托盘的「设置」进入「窗口管理」。这里能新建、重命名、显示、隐藏和关闭可视化窗口，每个窗口单独选显示器、切换小组件与壁纸，或调整锁定。",
+      "p2": "壁纸绘制在目标显示器的桌面图标下方，每台显示器同时使用一个壁纸窗口。显示器断开时回退小组件，重新连上后可恢复壁纸。",
+      "p3": "同屏的最大化或全屏窗口完整盖住壁纸时，渲染会自动暂停，省下 GPU 占用。"
+    },
+    "pricing": {
+      "title": "定价与支持",
+      "body": "LightRhymes 映律的获取方式即将调整：Microsoft Store 页面将加入付费选项。",
+      "points": [
+        "免费试用不设期限，可以一直用下去。",
+        "试用版和付费版完全一致：功能、画质、HDR 与壁纸能力、更新节奏都相同，没有水印、时长限制、功能裁剪或画质降级。",
+        "商店收费只用于支持这个项目的持续开发和维护，不解锁额外内容。",
+        "依 AGPL-3.0 自行构建的版本不涉及商店定价。"
+      ]
+    },
+    "related": {
+      "title": "搭配 Sincerus 溯音",
+      "body": "播放来源为 Sincerus 溯音时，LightRhymes 映律会按播放器的设置只读获取歌词，并沿用播放器配置的时间偏移。",
+      "cta": "了解 Sincerus 溯音"
+    }
+  },
   "guide": {
     "eyebrow": "使用手册",
-    "title": "用户指南",
-    "intro": "了解 Sincerus 溯音的安装、音源接入、播放、歌词和音效设置。",
+    "title": "使用指南",
+    "intro": "按产品切换，查看安装、音源、播放、歌词与画质等全部设置项。",
+    "switch": "切换产品",
     "stat": {
       "chapters": "章节",
-      "settings": "配置项",
-      "langs": "语言"
+      "settings": "配置项"
     },
-    "footer_text": "如有未覆盖的问题，请前往 GitHub Issues 反馈，或在「常见问题」中查看更多。",
+    "footer_text": "这里没覆盖到的问题，可以去 GitHub Issues 反馈，或者到「常见问题」里找找。",
+    "sidebar": {
+      "contents": "目录",
+      "title": "使用指南"
+    },
     "chapters": {
       "getting-started": {
         "title": "快速上手",
@@ -128,7 +259,8 @@
   "faq": {
     "eyebrow": "FAQ",
     "title": "常见问题",
-    "subtitle": "收集了用户最常遇到的问题与解决方案。如果你在这里没有找到答案，欢迎前往 GitHub Issues 反馈。",
+    "subtitle": "这里整理了用户最常遇到的问题和解决办法。没找到答案的话，可以到 GitHub Issues 反馈。",
+    "switch": "切换产品",
     "stat": {
       "questions": "问题",
       "steps": "解决步骤"
@@ -136,40 +268,13 @@
     "references": "相关链接",
     "sidebar": {
       "title": "仍然需要帮助？",
-      "text": "详细的使用文档涵盖了播放器的全部设置项；常见问题没有覆盖的问题，欢迎提交 Issue。",
+      "text": "使用文档里有全部设置项的说明。这里没覆盖到的问题，可以提交 Issue。",
       "guide": "查看完整使用文档",
       "issue": "提交 GitHub Issue"
     }
   },
-  "visualization": {
-    "eyebrow": "Windows 音频可视化与动态壁纸",
-    "title": "映律",
-    "subtitle": "把系统声音、同步歌词和实时渲染结合起来。选择四种可视化效果，以桌面小组件或多显示器动态壁纸的方式使用。",
-    "cta_primary": "前往 Microsoft Store",
-    "cta_secondary": "在 GitHub 查看",
-    "features": {
-      "title": "特性一览",
-      "f1": {
-        "title": "系统音频响应",
-        "desc": "通过 WASAPI 环回捕获系统音频。频谱、地形或场景灯光可随音乐变化。"
-      },
-      "f2": {
-        "title": "同步歌词",
-        "desc": "支持歌词匹配与逐字显示。辞曲新境提供独立的 GPU 歌词舞台。"
-      },
-      "f3": {
-        "title": "HDR 与多显示器壁纸",
-        "desc": "兼容效果支持 HDR10，可为每台显示器选择独立的动态壁纸。"
-      },
-      "f4": {
-        "title": "光迹万象",
-        "desc": "在支持 DXR 的设备上使用实时路径追踪场景，搭配节拍响应和同步歌词。"
-      }
-    },
-    "image_alt": "光迹万象的海上邮轮，甲板屏显示同步歌词"
-  },
   "footer": {
-    "tagline": "Windows 高保真音乐播放器，统一浏览本地曲库与自建媒体服务器。",
+    "tagline": "Windows 上的音乐播放器与动态壁纸",
     "rights": "保留所有权利",
     "col": {
       "product": "产品",
@@ -178,13 +283,14 @@
       "social": "社区"
     },
     "product": {
-      "main": "Sincerus 溯音",
-      "vis": "映律"
+      "sincerus": "Sincerus 溯音",
+      "lightrhymes": "LightRhymes 映律"
     },
     "resource": {
-      "guide": "用户指南",
+      "guide": "使用指南",
       "faq": "常见问题",
-      "gh": "GitHub 仓库"
+      "sincerus_repo": "Sincerus 仓库",
+      "lightrhymes_repo": "LightRhymes 仓库"
     },
     "legal": {
       "policy": "隐私政策",

@@ -21,9 +21,9 @@ const features = computed(() =>
   <section class="features-section">
     <div ref="elementRef" class="features-container reveal-base" :class="{ revealed: isVisible }">
       <div class="section-header" data-reveal-child :style="{ '--i': 0 }">
-        <div class="section-eyebrow">{{ $t('home.features.eyebrow') }}</div>
-        <h2 class="section-title">{{ $t('home.features.title') }}</h2>
-        <p class="section-subtitle">{{ $t('home.features.subtitle') }}</p>
+        <div class="section-eyebrow">{{ $t('sincerus.features.eyebrow') }}</div>
+        <h2 class="section-title">{{ $t('sincerus.features.title') }}</h2>
+        <p class="section-subtitle">{{ $t('sincerus.features.subtitle') }}</p>
       </div>
 
       <div class="features-list">

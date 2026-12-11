@@ -1,16 +1,20 @@
 {
   "site": {
-    "title": "Sincerus — Hi‑Fi Music Player",
-    "description": "A Windows hi-fi music player for local music, WebDAV, Jellyfin, Navidrome, and FeiNiu Music. Supports WASAPI exclusive mode, ASIO, DSD, CUE albums, HDR lyrics, and listening reports."
+    "title": "Sincerus & LightRhymes — Official Site",
+    "description": "The official site for Sincerus and LightRhymes. Sincerus is a hi-fi music player for Windows. LightRhymes is a live wallpaper app that puts DXR real-time path tracing, synchronized lyrics and audio reactivity in the same scene."
   },
   "brand": {
-    "name": "Sincerus"
+    "studio": "Sennpei Studio",
+    "sincerus": "Sincerus",
+    "lightrhymes": "LightRhymes",
+    "short": "Sincerus · LightRhymes"
   },
   "nav": {
     "home": "Home",
+    "sincerus": "Sincerus",
+    "lightrhymes": "LightRhymes",
     "guide": "User Guide",
     "faq": "FAQ",
-    "visualization": "LightRhymes",
     "download": "Download",
     "lang": "Switch language",
     "open_menu": "Open navigation menu",
@@ -20,41 +24,52 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "Hi-fi music player for Windows",
-      "title": "Sincerus",
-      "subtitle": "Bring local files, NAS libraries, and music servers into one collection. Choose WASAPI exclusive mode, ASIO, or DSD output, and follow synced lyrics in HDR.",
-      "cta_primary": "Get on Microsoft Store",
-      "cta_secondary": "View on GitHub",
-      "scroll": "Scroll down",
-      "rename": "OriginalSound HQ Player is now Sincerus."
+      "eyebrow": "Sennpei Studio · Two Windows apps",
+      "title": "A music player and a live wallpaper",
+      "subtitle": "Sincerus is a music player for Windows. LightRhymes is a live wallpaper app. Neither depends on the other; when both are installed on the same PC, LightRhymes reads Sincerus's lyric settings.",
+      "scroll": "Scroll down"
     },
-    "meta": {
-      "formats": "Audio Formats",
-      "audio": "ASIO · WASAPI · DSD · Convolution"
+    "products": {
+      "sincerus": {
+        "tag": "Hi-fi music player",
+        "desc": "Local files, WebDAV, Jellyfin, Navidrome and FeiNiu Music all live in one collection. Output supports WASAPI exclusive mode, ASIO and DSD bitstream, alongside CUE albums and per-device convolution correction.",
+        "meta": "ASIO · WASAPI · DSD · Convolution",
+        "cta": "Explore Sincerus"
+      },
+      "lightrhymes": {
+        "tag": "Audio visualization and live wallpaper",
+        "desc": "It reads system audio and synchronized lyrics and renders them in real time. There are four visualization effects, with HDR10 and multi-display live wallpapers; Rayscape uses DXR real-time path tracing.",
+        "meta": "Four effects · HDR10 · Multi-display wallpaper",
+        "cta": "Explore LightRhymes"
+      },
+      "store": "Microsoft Store",
+      "github": "GitHub"
     },
-    "showcase": {
-      "window_title": "Sincerus",
-      "badge1": "On Microsoft Store",
-      "badge3": "1.4.0.0 update"
+    "synergy": {
+      "eyebrow": "Working together",
+      "title": "How the two apps work together",
+      "subtitle": "The two apps exchange information through the Windows system media channel. Nothing needs to be configured.",
+      "s1_title": "Sincerus plays",
+      "s1_desc": "The player publishes the current track, cover and playback position, and prepares lyrics and timing offsets according to your settings.",
+      "s2_title": "LightRhymes captures",
+      "s2_desc": "WASAPI loopback captures system audio and SMTC supplies track info, so any player can be its source.",
+      "s3_title": "Lyrics are shared read-only",
+      "s3_desc": "LightRhymes reads lyrics in Sincerus's configured order, then falls back to its own cache and online providers.",
+      "s4_title": "Rendered to the screen",
+      "s4_desc": "Spectra, lyric stages or path-traced scenes appear in a desktop widget or as wallpaper across displays.",
+      "note": "LightRhymes does not require Sincerus: any player that publishes system media info works."
     },
-    "features": {
-      "eyebrow": "Core features",
-      "title": "Hi-fi playback and library tools",
-      "subtitle": "Play CUE albums, sync server playlists, tune individual output devices, and review monthly and yearly listening reports."
+    "sincerus": {
+      "eyebrow": "Sincerus",
+      "title": "Sources, output and lyric settings",
+      "subtitle": "CUE albums, server playlist sync, per-device correction, and monthly and yearly listening reports.",
+      "cta": "See all features"
     },
-    "spectrum": {
-      "eyebrow": "Companion tool",
-      "title": "LightRhymes",
-      "content": "Audio-reactive visuals, synced lyrics, and live wallpapers. LightRhymes runs on its own and supports HDR10 in compatible effects.",
-      "feat1_title": "System audio response",
-      "feat1_desc": "WASAPI loopback captures system audio so spectra, terrain, or scene lighting can react to the music.",
-      "feat2_title": "Synced lyrics",
-      "feat2_desc": "Match and follow time-synced lyrics. Folia provides a dedicated GPU-rendered lyric stage.",
-      "feat3_title": "HDR and multi-display wallpapers",
-      "feat3_desc": "Compatible effects support HDR10. Choose a different live wallpaper for each display.",
-      "cta_primary": "Get LightRhymes",
-      "cta_secondary": "Learn more",
-      "now_playing": "Now Playing"
+    "lightrhymes": {
+      "eyebrow": "LightRhymes",
+      "title": "Four visualization effects and live wallpapers",
+      "subtitle": "Four visualization effects with synced lyrics and real-time audio reactivity, HDR10 and multi-display live wallpapers.",
+      "cta": "See all features"
     },
     "video": {
       "eyebrow": "Promotional video",
@@ -64,16 +79,132 @@
       "cta_bilibili": "Watch on Bilibili"
     }
   },
+  "sincerus": {
+    "eyebrow": "Hi-fi music player for Windows",
+    "title": "Sincerus",
+    "tagline": "A hi-fi music player for Windows",
+    "subtitle": "Local files, NAS libraries and music servers all play from one collection. Output can be WASAPI exclusive mode, ASIO or DSD, and the now playing page shows HDR synced lyrics.",
+    "rename": "OriginalSound HQ Player is now Sincerus.",
+    "cta_primary": "Get on Microsoft Store",
+    "cta_secondary": "View on GitHub",
+    "cta_guide": "Read the user guide",
+    "cta_faq": "Browse the FAQ",
+    "showcase_alt": "The Sincerus now playing page with synced lyrics",
+    "badges": {
+      "store": "On Microsoft Store",
+      "version": "1.4.0.0 update"
+    },
+    "meta": {
+      "formats": "Audio Formats",
+      "audio": "ASIO · WASAPI · DSD · Convolution"
+    },
+    "features": {
+      "eyebrow": "Core features",
+      "title": "Hi-fi playback and library tools",
+      "subtitle": "CUE albums, server playlist sync, per-device correction, and monthly and yearly listening reports."
+    },
+    "pricing": {
+      "title": "Free trial and full version",
+      "body": "The Microsoft Store build lets you try every feature for free; the trial length is shown on the Store listing. After the trial, a one-time purchase of the full version keeps it running. The GitHub Release build still plays local music, and so do self-built versions. Core playback, the 10-band equalizer, loudness normalization, unified preamp, and channel and headphone effects stay free.",
+      "full_title": "The full version unlocks",
+      "full": [
+        "Convolution correction: curve editor, WAV impulse response (IR) import, per-output-device binding and preset management",
+        "DSD bitstream output: DoP and DSD Native",
+        "5.1 multichannel PCM output",
+        "Atmos (E-AC-3/JOC) HDMI bitstream passthrough (requires a compatible receiver)"
+      ],
+      "note": "While restricted, your existing settings are never modified or erased and take effect again automatically once the purchase completes. Builds obtained outside the Microsoft Store cannot verify a Store license; use the Microsoft Store version to access the full-version features."
+    },
+    "stats": {
+      "formats": "Audio formats",
+      "shaders": "Shader backgrounds",
+      "hotkeys": "Global hotkeys",
+      "langs": "Interface languages"
+    },
+    "related": {
+      "title": "Pair with LightRhymes",
+      "body": "LightRhymes reads your Sincerus lyric settings and turns whatever is playing into a desktop widget or live wallpaper.",
+      "cta": "Explore LightRhymes"
+    }
+  },
+  "lightrhymes": {
+    "eyebrow": "Windows audio visualization and live wallpapers",
+    "title": "LightRhymes",
+    "tagline": "Audio visualization and live wallpaper for Windows",
+    "subtitle": "This is the first Windows live wallpaper app to put native DXR real-time path tracing, synchronized lyrics and real-time audio reactivity in the same scene. Written with WinUI 3 / Win2D / D3D12 / ComputeSharp.",
+    "cta_primary": "Get on Microsoft Store",
+    "cta_secondary": "View on GitHub",
+    "cta_guide": "Read the user guide",
+    "cta_faq": "Browse the FAQ",
+    "hero_alt": "The Rayscape cruise ship lights up on a clear night with synchronized lyrics on its deck screen",
+    "meta": {
+      "effects": "Four visualization effects",
+      "hdr": "HDR10 · 80–4,000 nits",
+      "wallpaper": "Multi-display live wallpaper"
+    },
+    "effects": {
+      "eyebrow": "Four visualization effects",
+      "title": "Spectrum widgets, lyric stages and path-traced scenes",
+      "subtitle": "Each window picks its own effect and saves its own quality, placement and appearance."
+    },
+    "rayscape": {
+      "eyebrow": "Rayscape",
+      "title": "Hardware path-traced 3D scenes",
+      "subtitle": "Four scenes can be picked manually or switched by song. The street scene has vehicles, emissive signs, puddles and glass reflections. The cruise ship moves with the waves and carries a lyric screen on its deck. Cabin windows on both sides light up with the spectrum.",
+      "specs_title": "Specifications"
+    },
+    "folia": {
+      "eyebrow": "Folia",
+      "title": "A GPU stage with 17 lyric modes",
+      "subtitle": "5 animated backgrounds and 5 cover filters, with cover-derived palettes and preset themes, prolonged-syllable accent colors, and separate controls for stage font, scale and weight."
+    },
+    "gallery": {
+      "eyebrow": "Real captures",
+      "title": "1920×1080 frames recorded with OBS",
+      "note": "HDR footage was tone-mapped to SDR for web display."
+    },
+    "capabilities": {
+      "eyebrow": "Under the hood",
+      "title": "Lyrics, glyphs, quality and windows",
+      "subtitle": "All effects share one output pipeline and one settings system."
+    },
+    "windows": {
+      "title": "Multiple windows, wallpaper and tray",
+      "image_alt": "The window management page shows two visualizer windows and the widget and wallpaper controls",
+      "p1": "Open Settings from the tray, then Manage windows. From there you can create, rename, show, hide and close visualizer windows, and each window has its own display, widget or wallpaper mode, and lock state.",
+      "p2": "Wallpaper renders behind the icons on the target display, with one wallpaper window per display. A window falls back to widget mode if its display disconnects and resumes wallpaper when it reconnects.",
+      "p3": "Rendering pauses when a maximized or fullscreen window on the same display fully covers the wallpaper, which saves GPU time."
+    },
+    "pricing": {
+      "title": "Pricing and support",
+      "body": "How LightRhymes is distributed is changing: the Microsoft Store listing will add a paid option.",
+      "points": [
+        "The free trial has no time limit, so you can keep using it.",
+        "The trial and the paid version are identical: features, quality, HDR and wallpaper capability, and update cadence are the same, with no watermark, time limit, feature cuts or quality downgrade.",
+        "The Store charge funds the ongoing development and maintenance of the project. It does not unlock extra content.",
+        "Versions you build under AGPL-3.0 are not subject to Store pricing."
+      ]
+    },
+    "related": {
+      "title": "Pair with Sincerus",
+      "body": "When Sincerus is the playback source, LightRhymes reads lyrics in the player's configured order using read-only access and honors the player's timing offset.",
+      "cta": "Explore Sincerus"
+    }
+  },
   "guide": {
     "eyebrow": "Manual",
     "title": "User Guide",
-    "intro": "Learn to install Sincerus, connect music sources, and configure playback, lyrics, and audio effects.",
+    "intro": "Switch between products to browse installation, sources, playback, lyrics and quality settings.",
+    "switch": "Switch product",
     "stat": {
       "chapters": "Chapters",
-      "settings": "Settings",
-      "langs": "Languages"
+      "settings": "Settings"
     },
-    "footer_text": "If something is not covered here, please report it on GitHub Issues, or check the FAQ for more.",
+    "footer_text": "If something is not covered here, open an issue on GitHub or look through the FAQ.",
+    "sidebar": {
+      "contents": "Contents",
+      "title": "User Guide"
+    },
     "chapters": {
       "getting-started": {
         "title": "Getting Started",
@@ -128,7 +259,8 @@
   "faq": {
     "eyebrow": "FAQ",
     "title": "Frequently Asked Questions",
-    "subtitle": "A collection of the most common issues users encounter with their solutions. If you don't find an answer here, please open an issue on GitHub.",
+    "subtitle": "The questions users run into most often, and how to resolve them. If your answer isn't here, open an issue on GitHub.",
+    "switch": "Switch product",
     "stat": {
       "questions": "Questions",
       "steps": "Steps"
@@ -136,55 +268,29 @@
     "references": "References",
     "sidebar": {
       "title": "Still need help?",
-      "text": "The full user guide covers every setting in the app. For anything not addressed by the FAQ, feel free to open an issue.",
+      "text": "The user guide documents every setting. For anything the FAQ doesn't cover, open an issue.",
       "guide": "Read the full user guide",
       "issue": "Open a GitHub issue"
     }
   },
-  "visualization": {
-    "eyebrow": "Windows audio visualization and live wallpapers",
-    "title": "LightRhymes",
-    "subtitle": "Combine system audio, synced lyrics, and real-time rendering. Choose from four visualization effects and use them as widgets or live wallpapers across displays.",
-    "cta_primary": "Get on Microsoft Store",
-    "cta_secondary": "View on GitHub",
-    "features": {
-      "title": "Features",
-      "f1": {
-        "title": "System audio response",
-        "desc": "WASAPI loopback captures system audio so spectra, terrain, or scene lighting can react to the music."
-      },
-      "f2": {
-        "title": "Synced lyrics",
-        "desc": "Match and follow time-synced lyrics. Folia provides a dedicated GPU-rendered lyric stage."
-      },
-      "f3": {
-        "title": "HDR and multi-display wallpapers",
-        "desc": "Compatible effects support HDR10. Choose a different live wallpaper for each display."
-      },
-      "f4": {
-        "title": "Rayscape",
-        "desc": "On DXR-capable hardware, run real-time path-traced scenes with beat-reactive details and synced lyrics."
-      }
-    },
-    "image_alt": "The Rayscape cruise ship with synced lyrics on its deck screen"
-  },
   "footer": {
-    "tagline": "Hi-fi playback on Windows for local libraries and self-hosted music servers.",
+    "tagline": "A music player and a live wallpaper for Windows",
     "rights": "All rights reserved",
     "col": {
-      "product": "Product",
+      "product": "Products",
       "resource": "Resources",
       "legal": "Legal",
       "social": "Community"
     },
     "product": {
-      "main": "Sincerus",
-      "vis": "LightRhymes"
+      "sincerus": "Sincerus",
+      "lightrhymes": "LightRhymes"
     },
     "resource": {
       "guide": "User Guide",
       "faq": "FAQ",
-      "gh": "GitHub Repo"
+      "sincerus_repo": "Sincerus repository",
+      "lightrhymes_repo": "LightRhymes repository"
     },
     "legal": {
       "policy": "Privacy Policy",

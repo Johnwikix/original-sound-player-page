@@ -1,25 +1,47 @@
-# Sincerus 溯音官网
+# Sincerus 溯音 & LightRhymes 映律 官方站点
 
-原音 HQ 播放器现已更名为 **Sincerus 溯音**。这是播放器及映律（LightRhymes）的中英文产品网站，包含功能介绍、使用指南、常见问题和应用随附的法律文件。
+[Sincerus 溯音](https://github.com/Johnwikix/Sincerus) 与 [LightRhymes 映律](https://github.com/Johnwikix/LightRhymes) 的中英文产品官网，包含产品介绍、使用指南、常见问题与应用随附的法律文件。
 
-- [产品官网](https://johnwikix.github.io/original-sound-player-page/)
-- [播放器项目](https://github.com/Johnwikix/original-sound-hq-player)
-- [映律项目](https://github.com/Johnwikix/SpectrumVisualization)
+- [产品官网](https://johnwikix.github.io/sincerus-lightrhymes/)
+- [Sincerus 溯音](https://github.com/Johnwikix/Sincerus)
+- [LightRhymes 映律](https://github.com/Johnwikix/LightRhymes)
 
-## Sincerus 溯音 1.4.0.0
+## 两款产品
 
-在同一个曲库里播放本地音乐、WebDAV 和来自 Jellyfin、Navidrome 或飞牛音乐的曲目。Sincerus 支持 WASAPI 独占、ASIO、DSD 位流输出和按设备绑定的 FIR 卷积校正。
+**Sincerus 溯音** 是 Windows 上的高保真音乐播放器。在同一个曲库里播放本地音乐、WebDAV 以及来自 Jellyfin、Navidrome 或飞牛音乐的曲目，支持 WASAPI 独占、ASIO、DSD 位流输出和按设备绑定的 FIR 卷积校正。
 
-本次功能介绍补充媒体服务器收藏、歌单和播放同步，本地 CUE 专辑分轨播放与导出，HDR 播放页、快速音效，以及月度、年度听歌报告和任务栏进度。
+**LightRhymes 映律** 把 DXR 实时路径追踪、同步歌词与实时音频响应融进同一场景的 Windows 动态壁纸应用。四种可视化效果为极光之环、音域回响、辞曲新境和光迹万象，可作为桌面小组件或动态壁纸运行。
 
-可以给同一首歌归组、切换首选版本，或把音乐及匹配的歌词发送到安卓设备和 Walkman。WebDAV 支持音频缓存，已完整缓存的歌曲可离线播放。
+两者可以协同使用：Sincerus 负责播放，LightRhymes 只读获取其歌词设置并把声音渲染到屏幕。LightRhymes 也可以单独运行，不依赖 Sincerus。
 
-## 映律
+## 站点结构
 
-映律响应系统音频，可显示同步歌词并作为多显示器的动态壁纸。四种可视化效果包括频谱、地形、GPU 歌词舞台和支持 DXR 的光迹万象场景。
-
-使用中遇到问题可提交 [GitHub Issue](https://github.com/Johnwikix/original-sound-hq-player/issues)。
+| 路径 | 内容 |
+| --- | --- |
+| `/` | 双产品首页、协同流程、产品聚焦区 |
+| `/sincerus` | Sincerus 产品页：功能、统计、定价 |
+| `/lightrhymes` | LightRhymes 产品页：四种效果、光迹万象、辞曲新境、底层能力、多窗口与壁纸、定价 |
+| `/guide/sincerus` `/guide/lightrhymes` | 使用指南，按产品切换 |
+| `/faq/sincerus` `/faq/lightrhymes` | 常见问题，按产品切换 |
+| `/terms` `/privacy` `/disclaimer` | 使用条款、隐私政策与免责声明 |
 
 ## 本地开发
 
-安装依赖后，运行 `npm run dev` 预览。运行 `npm run build` 做类型检查，并将站点和 SPA 的 `404.html` 入口生成到 `docs/`。
+```bash
+npm install
+npm run dev        # 本地预览
+npm run build      # 类型检查 + 构建到 docs/，并复制 404.html 作为 SPA 入口
+```
+
+技术栈：Vue 3 + Vite 7 + TypeScript + vue-router + vue-i18n。
+
+## 修改指引
+
+- 仓库、商店与社交链接集中在 `src/data/products.ts`，地址变动只改这一处。
+- 界面文案在 `src/locales/zh.json` 与 `src/locales/en.json`，键名保持一一对应。
+- 指南与 FAQ 内容分别在 `src/data/settingsDocs.ts`、`src/data/lightrhymesDocs.ts`、`src/data/faqData.ts`、`src/data/lightrhymesFaq.ts`。
+- 部署子路径在 `vite.config.ts` 的 `base`，仓库改名后需同步修改。
+
+## 部署
+
+站点通过 GitHub Pages 从 `docs/` 目录发布。仓库改名为 `sincerus-lightrhymes` 后，线上地址为 `https://johnwikix.github.io/sincerus-lightrhymes/`。

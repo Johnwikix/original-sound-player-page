@@ -100,13 +100,12 @@ export const featuresData: Feature[] = [
 
 export type Stat = {
   value: string
-  label: string
-  labelEn: string
+  labelKey: string
 }
 
 export const statsData: Stat[] = [
-  { value: '15', label: '音频格式', labelEn: 'Audio Formats' },
-  { value: '7', label: '着色器背景', labelEn: 'Shader Backgrounds' },
-  { value: '13', label: '全局快捷键', labelEn: 'Global Hotkeys' },
-  { value: '7', label: '界面语言', labelEn: 'Interface Languages' },
+  { value: '15', labelKey: 'sincerus.stats.formats' },
+  { value: '7', labelKey: 'sincerus.stats.shaders' },
+  { value: '13', labelKey: 'sincerus.stats.hotkeys' },
+  { value: '7', labelKey: 'sincerus.stats.langs' },
 ]

@@ -1,22 +1,6 @@
-export type SettingItem = {
-  name: string
-  nameEn: string
-  type: 'select' | 'toggle' | 'number' | 'slider' | 'text' | 'color' | 'shortcut' | 'radio'
-  description: string
-  descriptionEn: string
-  options?: string[]
-  optionsEn?: string[]
-  range?: { min: number; max: number; step: number; unit?: string }
-}
+import type { DocChapter } from './docTypes'
 
-export type DocChapter = {
-  key: string
-  number: string
-  icon: string
-  titleKey: string
-  introKey: string
-  items: SettingItem[]
-}
+export type { DocChapter, SettingItem } from './docTypes'
 
 export const settingsDocs: DocChapter[] = [
   {
@@ -878,7 +862,7 @@ export const settingsDocs: DocChapter[] = [
     number: '11',
     icon: '🚪',
     titleKey: 'guide.chapters.close-button.title',
-    introKey: 'guide.chapters.close_button.intro',
+    introKey: 'guide.chapters.close-button.intro',
     items: [
       {
         name: '关闭按钮功能',

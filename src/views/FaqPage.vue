@@ -1,20 +1,30 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
+import { useHead } from '@unhead/vue'
 import PageLayout from '../components/layout/PageLayout.vue'
-import GlowButton from '../components/ui/GlowButton.vue'
+import ProductSwitch from '../components/ui/ProductSwitch.vue'
 import { faqData } from '../data/faqData'
+import { lightrhymesFaq } from '../data/lightrhymesFaq'
+import { isProductId, products } from '../data/products'
 
+const route = useRoute()
 const { locale, t } = useI18n()
-const openId = ref<number | null>(1)
+
+const product = computed(() => (isProductId(route.params.product) ? route.params.product : 'sincerus'))
+const sourceFaq = computed(() => (product.value === 'lightrhymes' ? lightrhymesFaq : faqData))
+
+const openId = ref<number | null>(null)
 
 const items = computed(() =>
-  faqData
+  sourceFaq.value
     .filter((item) => locale.value !== 'en' || item.stepsEn.length > 0)
     .map((item) => ({
       ...item,
       question: locale.value === 'en' ? item.questionEn : item.question,
       steps: locale.value === 'en' ? item.stepsEn : item.steps,
+      note: locale.value === 'en' ? item.noteEn : item.note,
       links: item.links?.map((l) => ({
         ...l,
         label: locale.value === 'en' ? l.labelEn : l.label,
@@ -22,19 +32,34 @@ const items = computed(() =>
     })),
 )
 
+useHead(() => ({
+  title: `${t('faq.title')} · ${t(`brand.${product.value}`)} · ${t('brand.short')}`,
+  meta: [{ name: 'description', content: t('faq.subtitle') }],
+}))
+
 const toggle = (id: number) => {
   openId.value = openId.value === id ? null : id
 }
+
+watch(
+  () => route.params.product,
+  () => {
+    openId.value = null
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  },
+)
 </script>
 
 <template>
   <PageLayout>
-    <div class="faq-page">
+    <div class="faq-page" :data-product="product">
       <div class="faq-hero">
         <div class="faq-hero-inner">
           <div class="faq-eyebrow">{{ t('faq.eyebrow') }}</div>
-          <h2 class="faq-title">{{ t('faq.title') }}</h2>
+          <h1 class="faq-title">{{ t('faq.title') }}</h1>
           <p class="faq-subtitle">{{ t('faq.subtitle') }}</p>
+
+          <ProductSwitch :active="product" base="/faq" />
 
           <div class="faq-stats">
             <div class="faq-stat">
@@ -43,9 +68,9 @@ const toggle = (id: number) => {
             </div>
             <div class="faq-stat-divider"></div>
             <div class="faq-stat">
-              <span class="faq-stat-num"
-                >{{ items.reduce((sum, i) => sum + i.steps.length, 0) }}+</span
-              >
+              <span class="faq-stat-num">{{
+                items.reduce((sum, i) => sum + i.steps.length, 0)
+              }}</span>
               <span class="faq-stat-label">{{ t('faq.stat.steps') }}</span>
             </div>
           </div>
@@ -67,7 +92,6 @@ const toggle = (id: number) => {
               :aria-controls="`faq-body-${item.id}`"
               :id="`faq-trigger-${item.id}`"
             >
-              <span class="faq-number">Q{{ item.id }}</span>
               <span class="faq-question">{{ item.question }}</span>
               <span class="faq-icon" aria-hidden="true">
                 <svg
@@ -104,32 +128,50 @@ const toggle = (id: number) => {
                   </li>
                 </ol>
 
+                <p v-if="item.note" class="faq-note">{{ item.note }}</p>
+
                 <div v-if="item.links && item.links.length" class="faq-links">
                   <div class="links-label">{{ t('faq.references') }}</div>
                   <div class="links-list">
-                    <a
-                      v-for="link in item.links"
-                      :key="link.url"
-                      :href="link.url"
-                      target="_blank"
-                      rel="nofollow noopener noreferrer"
-                      class="faq-link"
-                    >
-                      <svg
-                        width="14"
-                        height="14"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        aria-hidden="true"
+                    <template v-for="link in item.links" :key="link.url">
+                      <router-link v-if="link.url.startsWith('/')" :to="link.url" class="faq-link">
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          aria-hidden="true"
+                        >
+                          <path d="M5 12h14" />
+                          <path d="m12 5 7 7-7 7" />
+                        </svg>
+                        {{ link.label }}
+                      </router-link>
+                      <a
+                        v-else
+                        :href="link.url"
+                        target="_blank"
+                        rel="nofollow noopener noreferrer"
+                        class="faq-link"
                       >
-                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                        <polyline points="15 3 21 3 21 9" />
-                        <line x1="10" y1="14" x2="21" y2="3" />
-                      </svg>
-                      {{ link.label }}
-                    </a>
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          aria-hidden="true"
+                        >
+                          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                          <polyline points="15 3 21 3 21 9" />
+                          <line x1="10" y1="14" x2="21" y2="3" />
+                        </svg>
+                        {{ link.label }}
+                      </a>
+                    </template>
                   </div>
                 </div>
               </div>
@@ -142,11 +184,11 @@ const toggle = (id: number) => {
             <h3 class="sidebar-title">{{ t('faq.sidebar.title') }}</h3>
             <p class="sidebar-text">{{ t('faq.sidebar.text') }}</p>
             <div class="sidebar-actions">
-              <GlowButton to="/guide" variant="secondary">
+              <router-link :to="`/guide/${product}`" class="sidebar-guide">
                 {{ t('faq.sidebar.guide') }}
-              </GlowButton>
+              </router-link>
               <a
-                href="https://github.com/Johnwikix/original-sound-hq-player/issues"
+                :href="products[product].issuesUrl"
                 target="_blank"
                 rel="nofollow noopener noreferrer"
                 class="sidebar-link"
@@ -178,7 +220,7 @@ const toggle = (id: number) => {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at top right, var(--accent-2-soft), transparent 60%);
+  background: radial-gradient(ellipse at top right, var(--brand-soft), transparent 60%);
   pointer-events: none;
 }
 
@@ -186,37 +228,41 @@ const toggle = (id: number) => {
   position: relative;
   max-width: var(--container-max);
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
 }
 
 .faq-eyebrow {
   font-size: 12px;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--brand-bright);
   text-transform: uppercase;
   letter-spacing: 0.15em;
-  margin-bottom: var(--space-3);
 }
 
 .faq-title {
-  font-size: clamp(36px, 5vw, 64px);
+  font-size: clamp(30px, 5vw, 60px);
   font-weight: 800;
   letter-spacing: -0.03em;
   color: var(--text-primary);
-  margin: 0 0 var(--space-4);
+  margin: 0;
 }
 
 .faq-subtitle {
-  font-size: 18px;
+  font-size: 17px;
   color: var(--text-secondary);
   max-width: 720px;
-  line-height: 1.6;
-  margin: 0 0 var(--space-7);
+  line-height: 1.7;
+  margin: 0;
 }
 
 .faq-stats {
   display: flex;
   align-items: center;
   gap: var(--space-5);
+  margin-top: var(--space-2);
 }
 
 .faq-stat {
@@ -225,12 +271,9 @@ const toggle = (id: number) => {
 }
 
 .faq-stat-num {
-  font-size: 32px;
+  font-size: 30px;
   font-weight: 800;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--brand-bright);
   line-height: 1;
 }
 
@@ -253,7 +296,7 @@ const toggle = (id: number) => {
   margin: 0 auto;
   padding: var(--space-7) var(--space-6);
   display: grid;
-  grid-template-columns: 1fr 280px;
+  grid-template-columns: minmax(0, 1fr) 280px;
   gap: var(--space-6);
 }
 
@@ -272,8 +315,7 @@ const toggle = (id: number) => {
 }
 
 .faq-item.open {
-  border-color: rgba(131, 54, 230, 0.3);
-  background: linear-gradient(180deg, var(--bg-elevated), #11111a);
+  border-color: var(--brand-border);
 }
 
 .faq-trigger {
@@ -292,18 +334,7 @@ const toggle = (id: number) => {
 
 .faq-trigger:hover .faq-question,
 .faq-trigger:focus-visible .faq-question {
-  color: var(--accent);
-}
-
-.faq-number {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--accent);
-  padding: 4px 10px;
-  background: var(--accent-soft);
-  border-radius: var(--r-sm);
-  flex-shrink: 0;
+  color: var(--brand-bright);
 }
 
 .faq-question {
@@ -325,7 +356,7 @@ const toggle = (id: number) => {
 
 .faq-item.open .faq-icon {
   transform: rotate(180deg);
-  color: var(--accent);
+  color: var(--brand-bright);
 }
 
 .faq-body {
@@ -368,19 +399,12 @@ const toggle = (id: number) => {
   padding-left: var(--space-7);
   margin-bottom: var(--space-3);
   font-size: 14px;
-  line-height: 1.7;
+  line-height: 1.75;
   color: var(--text-secondary);
-  opacity: 0;
-  transform: translateY(8px);
-  transition:
-    opacity var(--duration-base) var(--ease-out),
-    transform var(--duration-base) var(--ease-out);
 }
 
-.faq-body.is-open .faq-step {
-  opacity: 1;
-  transform: translateY(0);
-  transition-delay: calc(var(--i, 0) * 40ms + 80ms);
+.faq-step:last-child {
+  margin-bottom: 0;
 }
 
 .faq-step::before {
@@ -394,7 +418,7 @@ const toggle = (id: number) => {
   border-radius: 50%;
   background: var(--bg-overlay);
   border: 1px solid var(--border-default);
-  color: var(--accent);
+  color: var(--brand-bright);
   font-size: 11px;
   font-weight: 700;
   display: flex;
@@ -403,20 +427,21 @@ const toggle = (id: number) => {
   font-family: var(--font-mono);
 }
 
+.faq-note {
+  margin: var(--space-4) 0 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--r-sm);
+  border-left: 2px solid var(--brand);
+  background: var(--brand-soft);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
 .faq-links {
   margin-top: var(--space-5);
   padding-top: var(--space-5);
   border-top: 1px solid var(--border-subtle);
-  opacity: 0;
-  transform: translateY(6px);
-  transition:
-    opacity var(--duration-base) var(--ease-out) 200ms,
-    transform var(--duration-base) var(--ease-out) 200ms;
-}
-
-.faq-body.is-open .faq-links {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 .links-label {
@@ -429,8 +454,8 @@ const toggle = (id: number) => {
 
 .links-list {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
 }
 
 .faq-link {
@@ -438,12 +463,12 @@ const toggle = (id: number) => {
   align-items: center;
   gap: var(--space-2);
   font-size: 13px;
-  color: var(--accent);
+  color: var(--brand-bright);
   transition: color var(--duration-fast) var(--ease-out);
 }
 
 .faq-link:hover {
-  color: var(--accent-hover);
+  color: var(--text-primary);
 }
 
 .faq-sidebar {
@@ -479,6 +504,25 @@ const toggle = (id: number) => {
   gap: var(--space-3);
 }
 
+.sidebar-guide {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border-radius: var(--r-full);
+  border: 1px solid var(--border-default);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.sidebar-guide:hover,
+.sidebar-guide:focus-visible {
+  border-color: var(--brand-border);
+}
+
 .sidebar-link {
   font-size: 13px;
   color: var(--text-muted);
@@ -486,13 +530,14 @@ const toggle = (id: number) => {
 }
 
 .sidebar-link:hover {
-  color: var(--accent);
+  color: var(--text-primary);
 }
 
 @media (max-width: 1100px) {
   .faq-content {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
+
   .faq-sidebar {
     position: static;
   }
@@ -503,19 +548,24 @@ const toggle = (id: number) => {
     padding-left: var(--space-4);
     padding-right: var(--space-4);
   }
+
   .faq-content {
     padding: var(--space-6) var(--space-4);
   }
+
   .faq-trigger {
     padding: var(--space-4);
     gap: var(--space-3);
   }
+
   .faq-question {
     font-size: 15px;
   }
+
   .faq-step {
     padding-left: var(--space-6);
   }
+
   .faq-link,
   .sidebar-link {
     min-height: 44px;
@@ -524,15 +574,11 @@ const toggle = (id: number) => {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .faq-step,
   .faq-icon,
   .faq-body,
-  .faq-body-inner,
-  .faq-body.is-open .faq-links {
+  .faq-body-inner {
     transition: none !important;
     animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
   }
 }
 </style>

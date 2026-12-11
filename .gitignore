@@ -28,3 +28,6 @@ coverage
 *.sw?
 
 *.tsbuildinfo
+
+# 本地工作数据与核验截图
+.workbuddy/

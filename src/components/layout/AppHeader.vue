@@ -2,21 +2,34 @@
 import { ref, onMounted, onBeforeUnmount, computed, watch, nextTick } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
+import { products, productOrder } from '../../data/products'
 
 const { locale, t } = useI18n()
 const route = useRoute()
 const scrolled = ref(false)
 const menuOpen = ref(false)
+const downloadOpen = ref(false)
 const menuButtonRef = ref<HTMLButtonElement | null>(null)
+const downloadButtonRef = ref<HTMLButtonElement | null>(null)
 const firstLinkRef = ref<HTMLAnchorElement | null>(null)
 const reducedMotion = ref(false)
 
 const navLinks = computed(() => [
   { key: 'home', to: '/', label: t('nav.home') },
-  { key: 'guide', to: '/guide', label: t('nav.guide') },
-  { key: 'visualization', to: '/visualization', label: t('nav.visualization') },
-  { key: 'faq', to: '/faq', label: t('nav.faq') },
+  { key: 'sincerus', to: '/sincerus', label: t('nav.sincerus') },
+  { key: 'lightrhymes', to: '/lightrhymes', label: t('nav.lightrhymes') },
+  { key: 'guide', to: '/guide/sincerus', label: t('nav.guide') },
+  { key: 'faq', to: '/faq/sincerus', label: t('nav.faq') },
 ])
+
+const downloadItems = computed(() =>
+  productOrder.map((id) => ({
+    key: id,
+    name: t(`brand.${id}`),
+    logo: products[id].logo,
+    href: products[id].storeUrl,
+  })),
+)
 
 const onScroll = () => {
   scrolled.value = window.scrollY > 20
@@ -54,20 +67,39 @@ const toggleMenu = () => {
     closeMenu()
     return
   }
+  downloadOpen.value = false
   menuOpen.value = true
   lockBody()
   nextTick(() => firstLinkRef.value?.focus())
 }
 
-const onKeydown = (e: KeyboardEvent) => {
-  if (e.key === 'Escape' && menuOpen.value) {
-    closeMenu()
-  }
+const closeDownload = (restoreFocus = false) => {
+  if (!downloadOpen.value) return
+  downloadOpen.value = false
+  if (restoreFocus) nextTick(() => downloadButtonRef.value?.focus())
 }
+
+const onDocumentPointerDown = (e: PointerEvent) => {
+  if (!downloadOpen.value) return
+  const target = e.target as Node
+  if (downloadButtonRef.value?.contains(target)) return
+  const panel = document.getElementById('download-panel')
+  if (panel?.contains(target)) return
+  closeDownload()
+}
+
+const onKeydown = (e: KeyboardEvent) => {
+  if (e.key !== 'Escape') return
+  if (menuOpen.value) closeMenu()
+  if (downloadOpen.value) closeDownload(true)
+}
+
+let onMountedStop: (() => void) | null = null
 
 onMounted(() => {
   window.addEventListener('scroll', onScroll, { passive: true })
   window.addEventListener('keydown', onKeydown)
+  document.addEventListener('pointerdown', onDocumentPointerDown)
   onScroll()
   const mql = window.matchMedia('(prefers-reduced-motion: reduce)')
   reducedMotion.value = mql.matches
@@ -78,11 +110,10 @@ onMounted(() => {
   onMountedStop = () => mql.removeEventListener('change', onMq)
 })
 
-let onMountedStop: (() => void) | null = null
-
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', onScroll)
   window.removeEventListener('keydown', onKeydown)
+  document.removeEventListener('pointerdown', onDocumentPointerDown)
   onMountedStop?.()
   if (menuOpen.value) unlockBody()
 })
@@ -91,12 +122,15 @@ watch(
   () => route.fullPath,
   () => {
     if (menuOpen.value) closeMenu()
+    closeDownload()
   },
 )
 
-const isActive = (to: string) => {
-  if (to === '/') return route.path === '/'
-  return route.path.startsWith(to)
+const isActive = (key: string) => {
+  if (key === 'home') return route.path === '/'
+  if (key === 'guide') return route.path.startsWith('/guide')
+  if (key === 'faq') return route.path.startsWith('/faq')
+  return route.path.startsWith(`/${key}`)
 }
 
 const toggleLocale = () => {
@@ -109,8 +143,11 @@ const toggleLocale = () => {
   <header class="app-header" :class="{ scrolled, 'menu-open': menuOpen }">
     <div class="header-inner">
       <router-link to="/" class="brand" @click="closeMenu">
-        <img src="/logo.png" alt="" class="brand-logo" width="32" height="32" />
-        <span class="brand-name">{{ t('brand.name') }}</span>
+        <span class="brand-marks" aria-hidden="true">
+          <img :src="products.sincerus.logo" alt="" width="28" height="28" />
+          <img :src="products.lightrhymes.logo" alt="" width="28" height="28" />
+        </span>
+        <span class="brand-name">{{ t('brand.short') }}</span>
       </router-link>
 
       <nav class="nav-links" aria-label="Primary">
@@ -119,7 +156,7 @@ const toggleLocale = () => {
           :key="link.key"
           :to="link.to"
           class="nav-link"
-          :class="{ active: isActive(link.to) }"
+          :class="{ active: isActive(link.key) }"
         >
           {{ link.label }}
         </router-link>
@@ -134,26 +171,74 @@ const toggleLocale = () => {
         >
           {{ locale === 'zh' ? 'EN' : '中' }}
         </button>
-        <a
-          href="https://apps.microsoft.com/detail/9nfw1rppt999?referrer=appbadge&mode=direct"
-          rel="nofollow noopener"
-          class="cta-download"
-        >
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.5"
-            aria-hidden="true"
+
+        <div class="download">
+          <button
+            ref="downloadButtonRef"
+            class="cta-download"
+            :aria-expanded="downloadOpen"
+            aria-controls="download-panel"
+            aria-haspopup="true"
+            @click="downloadOpen = !downloadOpen"
           >
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-          <span class="cta-download-text">{{ t('nav.download') }}</span>
-        </a>
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              aria-hidden="true"
+            >
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span class="cta-download-text">{{ t('nav.download') }}</span>
+            <svg
+              class="cta-caret"
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              aria-hidden="true"
+            >
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+
+          <div v-show="downloadOpen" id="download-panel" class="download-panel">
+            <a
+              v-for="item in downloadItems"
+              :key="item.key"
+              :href="item.href"
+              rel="nofollow noopener noreferrer"
+              target="_blank"
+              class="download-item"
+              @click="closeDownload()"
+            >
+              <img :src="item.logo" alt="" width="32" height="32" />
+              <span class="download-item-text">
+                <span class="download-item-name">{{ item.name }}</span>
+                <span class="download-item-store">{{ t('home.products.store') }}</span>
+              </span>
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="M7 17 17 7" />
+                <path d="M8 7h9v9" />
+              </svg>
+            </a>
+          </div>
+        </div>
 
         <button
           ref="menuButtonRef"
@@ -216,7 +301,7 @@ const toggleLocale = () => {
               :key="link.key"
               :to="link.to"
               class="drawer-link"
-              :class="{ active: isActive(link.to) }"
+              :class="{ active: isActive(link.key) }"
               :ref="
                 (el) => {
                   if (i === 0) firstLinkRef = el as HTMLAnchorElement
@@ -230,12 +315,16 @@ const toggleLocale = () => {
           </nav>
           <div class="drawer-footer">
             <a
-              href="https://apps.microsoft.com/detail/9nfw1rppt999?referrer=appbadge&mode=direct"
-              rel="nofollow noopener"
+              v-for="item in downloadItems"
+              :key="item.key"
+              :href="item.href"
+              rel="nofollow noopener noreferrer"
+              target="_blank"
               class="drawer-cta"
               @click="closeMenu"
             >
-              {{ t('nav.download') }}
+              <img :src="item.logo" alt="" width="20" height="20" />
+              {{ item.name }} · {{ t('home.products.store') }}
             </a>
           </div>
         </aside>
@@ -256,14 +345,13 @@ const toggleLocale = () => {
   background: transparent;
   transition:
     background-color var(--duration-base) var(--ease-out),
-    backdrop-filter var(--duration-base) var(--ease-out),
     border-color var(--duration-base) var(--ease-out);
   border-bottom: 1px solid transparent;
 }
 
 .app-header.scrolled,
 .app-header.menu-open {
-  background-color: rgba(5, 5, 7, 0.7);
+  background-color: rgba(5, 5, 7, 0.72);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   border-bottom-color: var(--border-subtle);
@@ -272,6 +360,7 @@ const toggleLocale = () => {
 .header-inner {
   height: var(--header-height);
   margin: 0 auto;
+  max-width: var(--container-max);
   padding: 0 var(--space-6);
   display: flex;
   align-items: center;
@@ -283,18 +372,28 @@ const toggleLocale = () => {
   align-items: center;
   gap: var(--space-3);
   font-weight: 700;
-  font-size: 15px;
+  font-size: 14px;
   color: var(--text-primary);
   letter-spacing: -0.01em;
   flex-shrink: 0;
   min-height: 44px;
 }
 
-.brand-logo {
-  width: 32px;
-  height: 32px;
+.brand-marks {
+  display: inline-flex;
+  align-items: center;
+}
+
+.brand-marks img {
+  width: 28px;
+  height: 28px;
   border-radius: 8px;
-  flex-shrink: 0;
+  display: block;
+}
+
+.brand-marks img + img {
+  margin-left: -8px;
+  box-shadow: 0 0 0 2px var(--bg-base);
 }
 
 .brand-name {
@@ -304,7 +403,7 @@ const toggleLocale = () => {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-1);
   flex: 1;
   justify-content: center;
 }
@@ -318,6 +417,7 @@ const toggleLocale = () => {
   font-weight: 500;
   color: var(--text-muted);
   border-radius: var(--r-full);
+  white-space: nowrap;
   transition:
     color var(--duration-fast) var(--ease-out),
     background-color var(--duration-fast) var(--ease-out);
@@ -330,8 +430,8 @@ const toggleLocale = () => {
 }
 
 .nav-link.active {
-  color: var(--accent);
-  background-color: var(--accent-soft);
+  color: var(--text-primary);
+  background-color: rgba(255, 255, 255, 0.08);
 }
 
 .header-actions {
@@ -358,8 +458,12 @@ const toggleLocale = () => {
 
 .lang-toggle:hover,
 .lang-toggle:focus-visible {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+}
+
+.download {
+  position: relative;
 }
 
 .cta-download {
@@ -369,7 +473,7 @@ const toggleLocale = () => {
   padding: 0 var(--space-4);
   min-height: 44px;
   border-radius: var(--r-full);
-  background: linear-gradient(135deg, var(--accent), #5e1bb8);
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
   color: #ffffff;
   font-size: 13px;
   font-weight: 600;
@@ -381,11 +485,77 @@ const toggleLocale = () => {
 .cta-download:hover,
 .cta-download:focus-visible {
   transform: translateY(-1px);
-  box-shadow: 0 8px 24px rgba(131, 54, 230, 0.35);
+  box-shadow: 0 8px 24px rgba(131, 54, 230, 0.3);
 }
 
 .cta-download:focus-visible {
   outline-color: #ffffff;
+}
+
+.cta-caret {
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.cta-download[aria-expanded='true'] .cta-caret {
+  transform: rotate(180deg);
+}
+
+.download-panel {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  z-index: 120;
+  width: 280px;
+  padding: var(--space-2);
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-default);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.download-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  min-height: 56px;
+  border-radius: var(--r-sm);
+  color: var(--text-secondary);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.download-item:hover,
+.download-item:focus-visible {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+}
+
+.download-item img {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.download-item-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.download-item-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.download-item-store {
+  font-size: 12px;
+  color: var(--text-muted);
 }
 
 .menu-toggle {
@@ -402,11 +572,10 @@ const toggleLocale = () => {
 
 .menu-toggle:hover,
 .menu-toggle:focus-visible {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--text-primary);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 980px) {
   .nav-links {
     display: none;
   }
@@ -423,8 +592,15 @@ const toggleLocale = () => {
   .menu-toggle {
     display: inline-flex;
   }
+}
 
-  .cta-download-text {
+@media (max-width: 560px) {
+  .brand-name {
+    display: none;
+  }
+
+  .cta-download-text,
+  .cta-caret {
     display: none;
   }
 
@@ -432,20 +608,6 @@ const toggleLocale = () => {
     padding: 0;
     width: 44px;
     justify-content: center;
-  }
-
-  .brand-name {
-    display: none;
-  }
-}
-
-@media (max-width: 360px) {
-  .header-inner {
-    padding: 0 var(--space-3);
-  }
-
-  .cta-download {
-    display: none;
   }
 }
 
@@ -523,9 +685,8 @@ const toggleLocale = () => {
 }
 
 .drawer-link.active {
-  color: var(--accent);
-  background-color: var(--accent-soft);
-  border-color: rgba(131, 54, 230, 0.3);
+  color: var(--text-primary);
+  background-color: rgba(255, 255, 255, 0.08);
 }
 
 .drawer-link-index {
@@ -536,10 +697,6 @@ const toggleLocale = () => {
   flex-shrink: 0;
 }
 
-.drawer-link.active .drawer-link-index {
-  color: var(--accent);
-}
-
 .drawer-link-label {
   flex: 1;
   min-width: 0;
@@ -548,20 +705,29 @@ const toggleLocale = () => {
 
 .drawer-footer {
   margin-top: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
 }
 
 .drawer-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: var(--space-2);
   width: 100%;
   min-height: 48px;
   padding: 0 var(--space-5);
   border-radius: var(--r-full);
-  background: linear-gradient(135deg, var(--accent), #5e1bb8);
-  color: #ffffff;
-  font-size: 15px;
+  border: 1px solid var(--border-default);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+  font-size: 14px;
   font-weight: 600;
+}
+
+.drawer-cta img {
+  border-radius: 6px;
 }
 
 .drawer-fade-enter-active,

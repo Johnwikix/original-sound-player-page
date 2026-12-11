@@ -1,13 +1,7 @@
-export type FaqItem = {
-  id: number
-  question: string
-  questionEn: string
-  steps: string[]
-  stepsEn: string[]
-  links?: { label: string; labelEn: string; url: string }[]
-  note?: string
-  noteEn?: string
-}
+import { products } from './products'
+import type { FaqItem } from './faqTypes'
+
+export type { FaqItem, FaqLink } from './faqTypes'
 
 export const faqData: FaqItem[] = [
   {
@@ -32,13 +26,13 @@ export const faqData: FaqItem[] = [
       {
         label: 'GitHub Releases',
         labelEn: 'GitHub Releases',
-        url: 'https://github.com/Johnwikix/original-sound-hq-player/releases',
+        url: products.sincerus.releasesUrl,
       },
       { label: 'rg-adguard.net', labelEn: 'rg-adguard.net', url: 'https://store.rg-adguard.net' },
       {
         label: '源码仓库',
         labelEn: 'Source Repository',
-        url: 'https://github.com/Johnwikix/original-sound-hq-player',
+        url: products.sincerus.repoUrl,
       },
     ],
   },

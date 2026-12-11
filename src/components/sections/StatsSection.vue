@@ -4,13 +4,13 @@ import { useI18n } from 'vue-i18n'
 import { statsData } from '../../data/featuresData'
 import { useReveal } from '../../composables/useReveal'
 
-const { locale } = useI18n()
+const { t } = useI18n()
 const { elementRef, isVisible } = useReveal()
 
 const stats = computed(() =>
   statsData.map((s) => ({
     ...s,
-    label: locale.value === 'en' ? s.labelEn : s.label,
+    label: t(s.labelKey),
   })),
 )
 </script>

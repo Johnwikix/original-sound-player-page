@@ -1,19 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://johnwikix.github.io/original-sound-player-page/</loc>
+    <loc>https://johnwikix.github.io/sincerus-lightrhymes/</loc>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://johnwikix.github.io/original-sound-player-page/guide</loc>
+    <loc>https://johnwikix.github.io/sincerus-lightrhymes/sincerus</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://johnwikix.github.io/sincerus-lightrhymes/lightrhymes</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://johnwikix.github.io/sincerus-lightrhymes/guide/sincerus</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://johnwikix.github.io/original-sound-player-page/faq</loc>
+    <loc>https://johnwikix.github.io/sincerus-lightrhymes/guide/lightrhymes</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://johnwikix.github.io/sincerus-lightrhymes/faq/sincerus</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://johnwikix.github.io/original-sound-player-page/visualization</loc>
+    <loc>https://johnwikix.github.io/sincerus-lightrhymes/faq/lightrhymes</loc>
     <priority>0.7</priority>
   </url>
 </urlset>

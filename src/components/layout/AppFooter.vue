@@ -1,50 +1,41 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { products, siteLinks } from '../../data/products'
 
 const { t } = useI18n()
 
 const productLinks = computed(() => [
-  {
-    key: 'main',
-    label: t('footer.product.main'),
-    href: 'https://apps.microsoft.com/detail/9nfw1rppt999',
-  },
-  { key: 'vis', label: t('footer.product.vis'), to: '/visualization' },
+  { key: 'sincerus', label: t('footer.product.sincerus'), to: '/sincerus' },
+  { key: 'lightrhymes', label: t('footer.product.lightrhymes'), to: '/lightrhymes' },
 ])
 
 const resourceLinks = computed(() => [
-  { key: 'guide', label: t('footer.resource.guide'), to: '/guide' },
-  { key: 'faq', label: t('footer.resource.faq'), to: '/faq' },
+  { key: 'guide', label: t('footer.resource.guide'), to: '/guide/sincerus' },
+  { key: 'guide-lr', label: `${t('footer.resource.guide')} · LightRhymes`, to: '/guide/lightrhymes' },
+  { key: 'faq', label: t('footer.resource.faq'), to: '/faq/sincerus' },
+  { key: 'faq-lr', label: `${t('footer.resource.faq')} · LightRhymes`, to: '/faq/lightrhymes' },
+])
+
+const repoLinks = computed(() => [
+  { key: 'sincerus', label: t('footer.resource.sincerus_repo'), href: products.sincerus.repoUrl },
   {
-    key: 'gh',
-    label: t('footer.resource.gh'),
-    href: 'https://github.com/Johnwikix/original-sound-hq-player',
+    key: 'lightrhymes',
+    label: t('footer.resource.lightrhymes_repo'),
+    href: products.lightrhymes.repoUrl,
   },
 ])
 
 const legalLinks = computed(() => [
   { key: 'terms', label: t('footer.legal.terms'), to: '/terms' },
-  {
-    key: 'policy',
-    label: t('footer.legal.policy'),
-    to: '/privacy',
-  },
+  { key: 'policy', label: t('footer.legal.policy'), to: '/privacy' },
   { key: 'disclaimer', label: t('footer.legal.disclaimer'), to: '/disclaimer' },
 ])
 
-const socialLinks = computed(() => [
-  {
-    key: 'bili',
-    label: 'Bilibili',
-    href: 'https://www.bilibili.com/video/BV13ehE6DErQ',
-  },
-  {
-    key: 'gh',
-    label: 'GitHub',
-    href: 'https://github.com/Johnwikix',
-  },
-])
+const socialLinks = [
+  { key: 'bili', label: 'Bilibili', href: siteLinks.bilibili },
+  { key: 'gh', label: 'GitHub', href: siteLinks.author },
+]
 </script>
 
 <template>
@@ -53,8 +44,9 @@ const socialLinks = computed(() => [
       <div class="footer-grid">
         <div class="footer-col footer-brand-col">
           <div class="footer-brand">
-            <img src="/logo.png" alt="" class="brand-logo" width="32" height="32" />
-            <span>{{ t('brand.name') }}</span>
+            <img :src="products.sincerus.logo" alt="" width="28" height="28" />
+            <img :src="products.lightrhymes.logo" alt="" width="28" height="28" />
+            <span>{{ t('brand.short') }}</span>
           </div>
           <p class="footer-tagline">{{ t('footer.tagline') }}</p>
         </div>
@@ -63,8 +55,7 @@ const socialLinks = computed(() => [
           <h4 class="footer-title">{{ t('footer.col.product') }}</h4>
           <ul class="footer-list">
             <li v-for="link in productLinks" :key="link.key">
-              <a v-if="link.href" :href="link.href" rel="nofollow">{{ link.label }}</a>
-              <router-link v-else :to="link.to!">{{ link.label }}</router-link>
+              <router-link :to="link.to">{{ link.label }}</router-link>
             </li>
           </ul>
         </div>
@@ -73,8 +64,12 @@ const socialLinks = computed(() => [
           <h4 class="footer-title">{{ t('footer.col.resource') }}</h4>
           <ul class="footer-list">
             <li v-for="link in resourceLinks" :key="link.key">
-              <a v-if="link.href" :href="link.href" rel="nofollow">{{ link.label }}</a>
-              <router-link v-else :to="link.to!">{{ link.label }}</router-link>
+              <router-link :to="link.to">{{ link.label }}</router-link>
+            </li>
+            <li v-for="link in repoLinks" :key="link.key">
+              <a :href="link.href" rel="nofollow noopener noreferrer" target="_blank">
+                {{ link.label }}
+              </a>
             </li>
           </ul>
         </div>
@@ -92,16 +87,16 @@ const socialLinks = computed(() => [
           <h4 class="footer-title">{{ t('footer.col.social') }}</h4>
           <ul class="footer-list">
             <li v-for="link in socialLinks" :key="link.key">
-              <a :href="link.href" rel="nofollow noopener noreferrer" target="_blank">{{
-                link.label
-              }}</a>
+              <a :href="link.href" rel="nofollow noopener noreferrer" target="_blank">
+                {{ link.label }}
+              </a>
             </li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>© {{ new Date().getFullYear() }} Sennpei Studio · {{ t('footer.rights') }}</span>
+        <span>© {{ new Date().getFullYear() }} {{ t('brand.studio') }} · {{ t('footer.rights') }}</span>
       </div>
     </div>
   </footer>
@@ -123,7 +118,7 @@ const socialLinks = computed(() => [
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr;
+  grid-template-columns: 1.5fr 1fr 1.3fr 1fr 1fr;
   gap: var(--space-7);
   margin-bottom: var(--space-7);
 }
@@ -137,24 +132,23 @@ const socialLinks = computed(() => [
 .footer-brand {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2);
   font-size: 15px;
   font-weight: 700;
   color: var(--text-primary);
 }
 
-.brand-logo {
-  width: 32px;
-  height: 32px;
+.footer-brand img {
+  width: 28px;
+  height: 28px;
   border-radius: 8px;
-  flex-shrink: 0;
 }
 
 .footer-tagline {
   font-size: 13px;
   color: var(--text-muted);
   line-height: 1.6;
-  max-width: 280px;
+  max-width: 300px;
 }
 
 .footer-title {
@@ -176,7 +170,7 @@ const socialLinks = computed(() => [
 .footer-list a {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
+  min-height: 32px;
   font-size: 13px;
   color: var(--text-muted);
   transition: color var(--duration-fast) var(--ease-out);
@@ -184,7 +178,7 @@ const socialLinks = computed(() => [
 
 .footer-list a:hover,
 .footer-list a:focus-visible {
-  color: var(--accent);
+  color: var(--text-primary);
 }
 
 .footer-bottom {
@@ -195,7 +189,7 @@ const socialLinks = computed(() => [
   color: var(--text-faint);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 980px) {
   .footer-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -209,9 +203,11 @@ const socialLinks = computed(() => [
   .footer-grid {
     grid-template-columns: 1fr;
   }
+
   .footer-inner {
     padding: 0 var(--space-4);
   }
+
   .footer-list a {
     min-height: 44px;
   }

@@ -1,23 +1,39 @@
 <script setup lang="ts">
 import { computed, ref, watch, nextTick } from 'vue'
+import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
+import { useHead } from '@unhead/vue'
 import PageLayout from '../components/layout/PageLayout.vue'
 import DocSidebar from '../components/doc/DocSidebar.vue'
 import SettingItem from '../components/doc/SettingItem.vue'
+import ProductSwitch from '../components/ui/ProductSwitch.vue'
 import { settingsDocs } from '../data/settingsDocs'
+import { lightrhymesDocs } from '../data/lightrhymesDocs'
+import { localizeChapter } from '../data/docTypes'
+import { isProductId, products } from '../data/products'
 
+const route = useRoute()
 const { locale, t } = useI18n()
 
-const chapterRefs = ref<Record<string, HTMLElement | null>>({})
-const activeKey = ref(settingsDocs[0].key)
+const product = computed(() => (isProductId(route.params.product) ? route.params.product : 'sincerus'))
 
-const localizedChapters = computed(() =>
-  settingsDocs.map((c) => ({
-    ...c,
-    title: t(`guide.chapters.${c.key}.title`),
-    intro: t(`guide.chapters.${c.key}.intro`),
-  })),
+const sourceDocs = computed(() => (product.value === 'lightrhymes' ? lightrhymesDocs : settingsDocs))
+
+const chapters = computed(() =>
+  sourceDocs.value.map((chapter) => localizeChapter(chapter, t, locale.value)),
 )
+
+const chapterRefs = ref<Record<string, HTMLElement | null>>({})
+const activeKey = ref(sourceDocs.value[0].key)
+
+const itemCount = computed(() =>
+  sourceDocs.value.reduce((sum, chapter) => sum + chapter.items.length, 0),
+)
+
+useHead(() => ({
+  title: `${t('guide.title')} · ${t(`brand.${product.value}`)} · ${t('brand.short')}`,
+  meta: [{ name: 'description', content: t('guide.intro') }],
+}))
 
 const handleSelect = (key: string) => {
   activeKey.value = key
@@ -30,45 +46,54 @@ const handleSelect = (key: string) => {
   })
 }
 
-watch(locale, () => {
-  // re-render localized titles
-})
+watch(
+  () => route.params.product,
+  () => {
+    activeKey.value = sourceDocs.value[0].key
+    chapterRefs.value = {}
+    nextTick(() => window.scrollTo({ top: 0, behavior: 'auto' }))
+  },
+)
 </script>
 
 <template>
   <PageLayout>
-    <div class="guide-page">
+    <div class="guide-page" :data-product="product">
       <div class="guide-hero">
         <div class="guide-hero-inner">
           <div class="guide-eyebrow">{{ t('guide.eyebrow') }}</div>
-          <h2 class="guide-title">{{ t('guide.title') }}</h2>
+          <h1 class="guide-title">{{ t('guide.title') }}</h1>
           <p class="guide-intro">{{ t('guide.intro') }}</p>
+
+          <ProductSwitch :active="product" base="/guide" />
 
           <div class="guide-stats">
             <div class="guide-stat">
-              <div class="stat-num">{{ settingsDocs.length }}</div>
+              <div class="stat-num">{{ sourceDocs.length }}</div>
               <div class="stat-label">{{ t('guide.stat.chapters') }}</div>
             </div>
             <div class="guide-stat">
-              <div class="stat-num">
-                {{ settingsDocs.reduce((sum, c) => sum + c.items.length, 0) }}+
-              </div>
+              <div class="stat-num">{{ itemCount }}</div>
               <div class="stat-label">{{ t('guide.stat.settings') }}</div>
             </div>
-            <div class="guide-stat">
-              <div class="stat-num">7</div>
-              <div class="stat-label">{{ t('guide.stat.langs') }}</div>
-            </div>
+            <a
+              :href="products[product].repoUrl"
+              rel="nofollow noopener noreferrer"
+              target="_blank"
+              class="guide-repo"
+            >
+              {{ t(`brand.${product}`) }} · GitHub
+            </a>
           </div>
         </div>
       </div>
 
       <div class="guide-content">
-        <DocSidebar :chapters="settingsDocs" :active-key="activeKey" @select="handleSelect" />
+        <DocSidebar :chapters="chapters" :active-key="activeKey" @select="handleSelect" />
 
         <main class="guide-main">
           <section
-            v-for="chapter in localizedChapters"
+            v-for="chapter in chapters"
             :id="`chapter-${chapter.key}`"
             :key="chapter.key"
             :ref="
@@ -80,7 +105,6 @@ watch(locale, () => {
           >
             <header class="chapter-header">
               <div class="chapter-number">{{ chapter.number }}</div>
-              <div class="chapter-icon">{{ chapter.icon }}</div>
               <div>
                 <h2 class="chapter-title">{{ chapter.title }}</h2>
                 <p class="chapter-intro">{{ chapter.intro }}</p>
@@ -110,7 +134,7 @@ watch(locale, () => {
 .guide-hero {
   position: relative;
   padding: calc(env(safe-area-inset-top, 0px) + var(--header-height) + var(--space-8))
-    var(--space-6) var(--space-8);
+    var(--space-6) var(--space-7);
   border-bottom: 1px solid var(--border-subtle);
   overflow: hidden;
 }
@@ -119,7 +143,7 @@ watch(locale, () => {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at top, var(--accent-soft), transparent 60%);
+  background: radial-gradient(ellipse at top, var(--brand-soft), transparent 60%);
   pointer-events: none;
 }
 
@@ -127,39 +151,42 @@ watch(locale, () => {
   position: relative;
   max-width: var(--container-max);
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
 }
 
 .guide-eyebrow {
   font-size: 12px;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--brand-bright);
   text-transform: uppercase;
   letter-spacing: 0.15em;
-  margin-bottom: var(--space-3);
 }
 
 .guide-title {
-  font-size: clamp(28px, 5vw, 64px);
+  font-size: clamp(30px, 5vw, 60px);
   font-weight: 800;
-  line-height: 1.1;
   letter-spacing: -0.03em;
   color: var(--text-primary);
-  margin: 0 0 var(--space-4);
-  text-wrap: balance;
-  word-break: break-word;
+  margin: 0;
 }
 
 .guide-intro {
-  font-size: 18px;
+  font-size: 17px;
   color: var(--text-secondary);
-  line-height: 1.6;
   max-width: 720px;
-  margin: 0 0 var(--space-7);
+  line-height: 1.7;
+  margin: 0;
 }
 
 .guide-stats {
   display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
   gap: var(--space-7);
+  margin-top: var(--space-2);
 }
 
 .guide-stat {
@@ -168,12 +195,9 @@ watch(locale, () => {
 }
 
 .stat-num {
-  font-size: 32px;
+  font-size: 30px;
   font-weight: 800;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--brand-bright);
   line-height: 1;
 }
 
@@ -185,9 +209,22 @@ watch(locale, () => {
   margin-top: var(--space-2);
 }
 
+.guide-repo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.guide-repo:hover,
+.guide-repo:focus-visible {
+  color: var(--text-primary);
+}
+
 .guide-content {
   display: grid;
-  grid-template-columns: var(--sidebar-width) 1fr;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
   gap: var(--space-7);
   max-width: var(--container-max);
   margin: 0 auto;
@@ -230,23 +267,17 @@ watch(locale, () => {
   font-family: var(--font-mono);
   font-size: 14px;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--brand-bright);
   padding: var(--space-2) var(--space-3);
-  border: 1px solid rgba(131, 54, 230, 0.3);
-  background: var(--accent-soft);
+  border: 1px solid var(--brand-border);
+  background: var(--brand-soft);
   border-radius: var(--r-sm);
   letter-spacing: 0.05em;
   flex-shrink: 0;
 }
 
-.chapter-icon {
-  font-size: 32px;
-  flex-shrink: 0;
-  line-height: 1;
-}
-
 .chapter-title {
-  font-size: clamp(24px, 3vw, 36px);
+  font-size: clamp(22px, 3vw, 32px);
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--text-primary);
@@ -289,13 +320,8 @@ watch(locale, () => {
 
 @media (max-width: 960px) {
   .guide-content {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
-  }
-
-  .guide-stats {
-    flex-wrap: wrap;
-    gap: var(--space-5);
   }
 }
 
@@ -304,14 +330,13 @@ watch(locale, () => {
     padding-left: var(--space-4);
     padding-right: var(--space-4);
   }
+
   .guide-content {
     padding: var(--space-6) var(--space-4);
   }
+
   .chapter-header {
     gap: var(--space-3);
-  }
-  .chapter-title {
-    font-size: clamp(22px, 7vw, 30px);
   }
 }
 </style>
