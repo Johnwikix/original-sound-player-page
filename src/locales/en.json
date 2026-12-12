@@ -26,19 +26,18 @@
     "hero": {
       "eyebrow": "Sennpai Studio · Two Windows apps",
       "title": "A music player and a live wallpaper",
-      "subtitle": "Sincerus is a music player for Windows. LightRhymes is a live wallpaper app. Neither depends on the other; when both are installed on the same PC, LightRhymes reads Sincerus's lyric settings.",
-      "scroll": "Scroll down"
+      "subtitle": "Use Sincerus and LightRhymes independently or share lyric settings between them."
     },
     "products": {
       "sincerus": {
         "tag": "Hi-fi music player",
-        "desc": "Local files, WebDAV, Jellyfin, Navidrome and FeiNiu Music all live in one collection. Output supports WASAPI exclusive mode, ASIO and DSD bitstream, alongside CUE albums and per-device convolution correction.",
+        "desc": "Play local files, WebDAV tracks and music from your servers in one library. Set up sound correction for each device.",
         "meta": "ASIO · WASAPI · DSD · Convolution",
         "cta": "Explore Sincerus"
       },
       "lightrhymes": {
         "tag": "Audio visualization and live wallpaper",
-        "desc": "It reads system audio and synchronized lyrics and renders them in real time. There are four visualization effects, with HDR10 and multi-display live wallpapers; Rayscape uses DXR real-time path tracing.",
+        "desc": "Watch spectra, lyrics and 3D scenes move with your music, in a small desktop widget or across your screens.",
         "meta": "Four effects · HDR10 · Multi-display wallpaper",
         "cta": "Explore LightRhymes"
       },

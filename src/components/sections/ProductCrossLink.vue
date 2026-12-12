@@ -97,7 +97,7 @@ const { elementRef, isVisible } = useReveal()
   padding: 0 var(--space-5);
   border-radius: var(--r-full);
   background: var(--brand);
-  color: #ffffff;
+  color: var(--on-brand);
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
@@ -109,7 +109,7 @@ const { elementRef, isVisible } = useReveal()
 
 .crosslink-cta:hover,
 .crosslink-cta:focus-visible {
-  background: var(--brand-bright);
+  background: var(--brand-hover);
   transform: translateY(-1px);
 }
 

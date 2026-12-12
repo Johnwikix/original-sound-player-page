@@ -26,19 +26,18 @@
     "hero": {
       "eyebrow": "Sennpai Studio · 两款 Windows 应用",
       "title": "音乐播放器与动态壁纸",
-      "subtitle": "Sincerus 溯音是 Windows 上的音乐播放器，LightRhymes 映律是动态壁纸应用。两款应用互不依赖；装在同一台电脑上时，LightRhymes 会读取 Sincerus 的歌词设置。",
-      "scroll": "向下滚动"
+      "subtitle": "Sincerus 溯音与 LightRhymes 映律可以独立使用，也能共享歌词设置。"
     },
     "products": {
       "sincerus": {
         "tag": "高保真音乐播放器",
-        "desc": "本地音乐、WebDAV、Jellyfin、Navidrome 和飞牛音乐都放在同一个曲库里。输出支持 WASAPI 独占、ASIO 和 DSD 位流，另有 CUE 分轨和按设备绑定的卷积校正。",
+        "desc": "把本地音乐、WebDAV、Jellyfin、Navidrome 和飞牛音乐放进同一个曲库。支持 CUE 分轨，耳机和音箱可以分别校正。",
         "meta": "ASIO · WASAPI · DSD · 卷积校正",
         "cta": "了解 Sincerus"
       },
       "lightrhymes": {
         "tag": "音频可视化与动态壁纸",
-        "desc": "它读取系统声音和同步歌词，实时渲染成画面。共四种可视化效果，支持 HDR10 和多显示器动态壁纸，其中光迹万象使用 DXR 实时路径追踪。",
+        "desc": "让频谱、同步歌词和光影场景跟着音乐变化。可以放在桌面一角，也可以用 DXR 实时渲染整幅动态壁纸。",
         "meta": "四种效果 · HDR10 · 多显示器壁纸",
         "cta": "了解 LightRhymes"
       },

@@ -9,8 +9,8 @@
   /* ============ Text ============ */
   --text-primary: #ffffff;
   --text-secondary: #c9d1d9;
-  --text-muted: #8b949e;
-  --text-faint: #6e7681;
+  --text-muted: #a0a8b3;
+  --text-faint: #858e99;
 
   /* ============ Brand ============ */
   --accent: #8336e6;
@@ -22,6 +22,8 @@
 
   /* Active product theme. Overridden by [data-product] on a page root. */
   --brand: #8336e6;
+  --on-brand: #fff;
+  --brand-hover: #9147eb;
   --brand-bright: #a66bff;
   --brand-deep: #5e1bb8;
   --brand-soft: rgba(131, 54, 230, 0.14);
@@ -84,6 +86,8 @@
 /* Product-scoped theme. The LightRhymes pages carry data-product="lightrhymes". */
 [data-product='lightrhymes'] {
   --brand: #06b6d4;
+  --on-brand: #031e25;
+  --brand-hover: var(--brand-bright);
   --brand-bright: #4fd8ee;
   --brand-deep: #0a7f95;
   --brand-soft: rgba(6, 182, 212, 0.14);

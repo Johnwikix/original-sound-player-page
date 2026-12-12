@@ -24,7 +24,6 @@ const { t } = useI18n()
         <div class="product-hero-titles">
           <p class="product-eyebrow">{{ t(`${product}.eyebrow`) }}</p>
           <h1 class="product-title">{{ t(`${product}.title`) }}</h1>
-          <p class="product-tagline">{{ t(`${product}.tagline`) }}</p>
         </div>
       </div>
 
@@ -98,7 +97,7 @@ const { t } = useI18n()
 <style scoped>
 .product-hero {
   position: relative;
-  padding: calc(env(safe-area-inset-top, 0px) + var(--header-height) + var(--space-8))
+  padding: calc(env(safe-area-inset-top, 0px) + var(--header-height) + var(--space-7))
     var(--space-6) var(--space-8);
   overflow: hidden;
   border-bottom: 1px solid var(--border-subtle);
@@ -119,7 +118,7 @@ const { t } = useI18n()
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: var(--space-4);
 }
 
 .product-hero-head {
@@ -145,19 +144,13 @@ const { t } = useI18n()
 }
 
 .product-title {
-  font-size: clamp(34px, 6vw, 68px);
+  font-size: clamp(32px, 5vw, 60px);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.035em;
   color: var(--text-primary);
   margin: 0;
   text-wrap: balance;
-}
-
-.product-tagline {
-  font-size: 16px;
-  color: var(--text-muted);
-  margin: var(--space-2) 0 0;
 }
 
 .product-subtitle {
@@ -202,13 +195,13 @@ const { t } = useI18n()
 
 .btn-primary {
   background: var(--brand);
-  color: #ffffff;
+  color: var(--on-brand);
   box-shadow: 0 4px 20px var(--brand-glow);
 }
 
 .btn-primary:hover,
 .btn-primary:focus-visible {
-  background: var(--brand-bright);
+  background: var(--brand-hover);
   transform: translateY(-1px);
 }
 
@@ -292,14 +285,30 @@ const { t } = useI18n()
   }
 
   .product-actions {
-    flex-direction: column;
-    align-items: stretch;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .btn-primary,
   .btn-secondary,
   .btn-ghost {
-    width: 100%;
+    padding-inline: var(--space-2);
+    font-size: 13px;
+  }
+
+  .product-title {
+    font-size: clamp(23px, 6.4vw, 32px);
+  }
+
+  .product-eyebrow {
+    letter-spacing: 0.025em;
+  }
+}
+
+@media (max-width: 480px) {
+  .btn-primary,
+  .btn-secondary {
+    grid-column: 1 / -1;
   }
 }
 </style>

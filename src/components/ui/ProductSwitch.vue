@@ -65,7 +65,7 @@ const { t } = useI18n()
 }
 
 .switch-item.active {
-  color: #ffffff;
+  color: var(--on-brand);
   background: var(--brand);
 }
 
@@ -77,8 +77,15 @@ const { t } = useI18n()
   .switch-item {
     flex: 1;
     justify-content: center;
-    padding: 0 var(--space-2);
+    gap: 6px;
+    padding: 0 var(--space-1);
     font-size: 13px;
+  }
+}
+@media (max-width: 360px) {
+  .switch-item img {
+    width: 18px;
+    height: 18px;
   }
 }
 </style>

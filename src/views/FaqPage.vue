@@ -12,7 +12,9 @@ import { isProductId, products } from '../data/products'
 const route = useRoute()
 const { locale, t } = useI18n()
 
-const product = computed(() => (isProductId(route.params.product) ? route.params.product : 'sincerus'))
+const product = computed(() =>
+  isProductId(route.params.product) ? route.params.product : 'sincerus',
+)
 const sourceFaq = computed(() => (product.value === 'lightrhymes' ? lightrhymesFaq : faqData))
 
 const openId = ref<number | null>(null)
@@ -396,6 +398,7 @@ watch(
 
 .faq-step {
   position: relative;
+  overflow-wrap: anywhere;
   padding-left: var(--space-7);
   margin-bottom: var(--space-3);
   font-size: 14px;

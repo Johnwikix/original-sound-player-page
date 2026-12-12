@@ -11,15 +11,21 @@ const menuOpen = ref(false)
 const downloadOpen = ref(false)
 const menuButtonRef = ref<HTMLButtonElement | null>(null)
 const downloadButtonRef = ref<HTMLButtonElement | null>(null)
-const firstLinkRef = ref<HTMLAnchorElement | null>(null)
+const drawerCloseRef = ref<HTMLButtonElement | null>(null)
 const reducedMotion = ref(false)
+
+const activeProduct = computed(() =>
+  route.name === 'lightrhymes' || route.params.product === 'lightrhymes'
+    ? 'lightrhymes'
+    : 'sincerus',
+)
 
 const navLinks = computed(() => [
   { key: 'home', to: '/', label: t('nav.home') },
   { key: 'sincerus', to: '/sincerus', label: t('nav.sincerus') },
   { key: 'lightrhymes', to: '/lightrhymes', label: t('nav.lightrhymes') },
-  { key: 'guide', to: '/guide/sincerus', label: t('nav.guide') },
-  { key: 'faq', to: '/faq/sincerus', label: t('nav.faq') },
+  { key: 'guide', to: `/guide/${activeProduct.value}`, label: t('nav.guide') },
+  { key: 'faq', to: `/faq/${activeProduct.value}`, label: t('nav.faq') },
 ])
 
 const downloadItems = computed(() =>
@@ -70,7 +76,7 @@ const toggleMenu = () => {
   downloadOpen.value = false
   menuOpen.value = true
   lockBody()
-  nextTick(() => firstLinkRef.value?.focus())
+  nextTick(() => drawerCloseRef.value?.focus())
 }
 
 const closeDownload = (restoreFocus = false) => {
@@ -142,7 +148,7 @@ const toggleLocale = () => {
   <a class="skip-link" href="#main-content">{{ t('nav.skip') }}</a>
   <header class="app-header" :class="{ scrolled, 'menu-open': menuOpen }">
     <div class="header-inner">
-      <router-link to="/" class="brand" @click="closeMenu">
+      <router-link to="/" class="brand" :aria-label="t('brand.short')" @click="closeMenu">
         <span class="brand-marks" aria-hidden="true">
           <img :src="products.sincerus.logo" alt="" width="28" height="28" />
           <img :src="products.lightrhymes.logo" alt="" width="28" height="28" />
@@ -176,6 +182,7 @@ const toggleLocale = () => {
           <button
             ref="downloadButtonRef"
             class="cta-download"
+            :aria-label="t('nav.download')"
             :aria-expanded="downloadOpen"
             aria-controls="download-panel"
             aria-haspopup="true"
@@ -294,6 +301,23 @@ const toggleLocale = () => {
         >
           <div class="drawer-header">
             <span class="drawer-eyebrow">{{ t('nav.menu_label') }}</span>
+            <button
+              ref="drawerCloseRef"
+              class="menu-toggle"
+              :aria-label="t('nav.close_menu')"
+              @click="closeMenu"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="M5 5l14 14M19 5 5 19" />
+              </svg>
+            </button>
           </div>
           <nav class="drawer-nav" aria-label="Mobile">
             <router-link
@@ -302,11 +326,6 @@ const toggleLocale = () => {
               :to="link.to"
               class="drawer-link"
               :class="{ active: isActive(link.key) }"
-              :ref="
-                (el) => {
-                  if (i === 0) firstLinkRef = el as HTMLAnchorElement
-                }
-              "
               @click="closeMenu"
             >
               <span class="drawer-link-index">{{ String(i + 1).padStart(2, '0') }}</span>
@@ -473,7 +492,7 @@ const toggleLocale = () => {
   padding: 0 var(--space-4);
   min-height: 44px;
   border-radius: var(--r-full);
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  background: linear-gradient(120deg, var(--accent), #087999);
   color: #ffffff;
   font-size: 13px;
   font-weight: 600;
@@ -505,7 +524,7 @@ const toggleLocale = () => {
   top: calc(100% + var(--space-2));
   right: 0;
   z-index: 120;
-  width: 280px;
+  width: min(280px, 100vw - 100px);
   padding: var(--space-2);
   border-radius: var(--r-md);
   border: 1px solid var(--border-default);
@@ -575,7 +594,13 @@ const toggleLocale = () => {
   border-color: var(--text-primary);
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1100px) {
+  .nav-link {
+    padding-inline: 10px;
+  }
+}
+
+@media (max-width: 1000px) {
   .nav-links {
     display: none;
   }
@@ -599,14 +624,16 @@ const toggleLocale = () => {
     display: none;
   }
 
-  .cta-download-text,
   .cta-caret {
     display: none;
   }
 
+  .header-actions {
+    gap: var(--space-2);
+  }
+
   .cta-download {
-    padding: 0;
-    width: 44px;
+    padding: 0 14px;
     justify-content: center;
   }
 }
@@ -717,7 +744,8 @@ const toggleLocale = () => {
   gap: var(--space-2);
   width: 100%;
   min-height: 48px;
-  padding: 0 var(--space-5);
+  padding: 8px 12px;
+  text-align: center;
   border-radius: var(--r-full);
   border: 1px solid var(--border-default);
   background: rgba(255, 255, 255, 0.04);

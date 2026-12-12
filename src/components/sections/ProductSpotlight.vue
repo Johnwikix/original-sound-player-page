@@ -199,7 +199,7 @@ const meta = computed(() => products[props.product])
   padding: 0 var(--space-5);
   border-radius: var(--r-full);
   background: var(--brand);
-  color: #ffffff;
+  color: var(--on-brand);
   font-size: 14px;
   font-weight: 600;
   transition:
@@ -209,7 +209,7 @@ const meta = computed(() => products[props.product])
 
 .spotlight-cta:hover,
 .spotlight-cta:focus-visible {
-  background: var(--brand-bright);
+  background: var(--brand-hover);
   transform: translateY(-1px);
 }
 

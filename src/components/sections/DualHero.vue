@@ -1,26 +1,23 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import ShaderBackground from './ShaderBackground.vue'
 import { heroFragmentSource } from './shaders/hero'
 import { products } from '../../data/products'
 
-const { t } = useI18n()
-const title = ref<HTMLElement | null>(null)
-
-onMounted(() => {
-  // 渐变文字依赖 background-clip: text；对子 span 做 transform 动画会使
-  // Chrome 丢弃父级裁剪背景，标题整块不可见。改为对 h1 整体做入场动画。
-  title.value?.classList.add('animate-in')
-})
-
-const panels = [
-  { id: 'sincerus' as const, image: `${import.meta.env.BASE_URL}screenshots/playing-lyrics.jpg` },
+const { t, locale } = useI18n()
+const panels = computed(() => [
+  {
+    id: 'sincerus' as const,
+    image: `${import.meta.env.BASE_URL}screenshots/${locale.value === 'en' ? 'en/' : ''}playing-lyrics.jpg`,
+    alt: t('sincerus.showcase_alt'),
+  },
   {
     id: 'lightrhymes' as const,
     image: `${import.meta.env.BASE_URL}lightrhymes/rayscape-cruise-night.jpg`,
+    alt: t('lightrhymes.hero_alt'),
   },
-]
+])
 </script>
 
 <template>
@@ -32,11 +29,10 @@ const panels = [
 
     <div class="hero-content">
       <div class="hero-eyebrow">
-        <span class="eyebrow-dot"></span>
         {{ t('home.hero.eyebrow') }}
       </div>
 
-      <h1 class="hero-title" ref="title">{{ t('home.hero.title') }}</h1>
+      <h1 class="hero-title">{{ t('home.hero.title') }}</h1>
 
       <p class="hero-subtitle">{{ t('home.hero.subtitle') }}</p>
 
@@ -45,7 +41,7 @@ const panels = [
           <router-link :to="products[panel.id].route" class="panel-shot">
             <img
               :src="panel.image"
-              alt=""
+              :alt="panel.alt"
               width="1920"
               height="1080"
               loading="eager"
@@ -88,17 +84,21 @@ const panels = [
                 target="_blank"
                 class="panel-store"
               >
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 16 16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M0 0h7.5v7.5H0zM8.5 0H16v7.5H8.5zM0 8.5h7.5V16H0zm8.5 0H16V16H8.5z" />
+                </svg>
                 {{ t('home.products.store') }}
               </a>
             </div>
           </div>
         </article>
       </div>
-    </div>
-
-    <div class="scroll-indicator" aria-hidden="true">
-      <span class="scroll-text">{{ t('home.hero.scroll') }}</span>
-      <span class="scroll-arrow"></span>
     </div>
   </section>
 </template>
@@ -110,7 +110,7 @@ const panels = [
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: calc(env(safe-area-inset-top, 0px) + var(--header-height) + var(--space-7))
+  padding: calc(env(safe-area-inset-top, 0px) + var(--header-height) + clamp(28px, 4svh, 56px))
     var(--space-6) calc(env(safe-area-inset-bottom, 0px) + var(--space-8));
   overflow: hidden;
 }
@@ -123,7 +123,9 @@ const panels = [
 
 .hero-bg {
   position: absolute;
-  inset: 0;
+  /* 让波纹落在标题和截图之间，不随移动端叠放的卡片一起下移。 */
+  inset: 0 0 auto;
+  height: clamp(390px, 53svh, 660px);
   z-index: 0;
   pointer-events: none;
 }
@@ -132,61 +134,35 @@ const panels = [
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 50% 0%, transparent 30%, var(--bg-base) 85%),
-    linear-gradient(180deg, transparent 45%, var(--bg-base) 100%);
+    radial-gradient(ellipse at center, rgb(5 5 7 / 62%) 12%, transparent 68%),
+    linear-gradient(180deg, transparent 64%, var(--bg-base) 100%);
 }
 
 .hero-content {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: var(--container-max);
+  max-width: calc(var(--container-max) - 2 * var(--space-6));
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-5);
+  gap: var(--space-4);
   text-align: center;
 }
 
 .hero-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-4);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--border-default);
-  border-radius: var(--r-full);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  letter-spacing: 0.06em;
-}
-
-.eyebrow-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 8px var(--accent);
-  animation: pulse-dot 2s ease-in-out infinite;
-}
-
-@keyframes pulse-dot {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.4;
-  }
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.045em;
 }
 
 .hero-title {
-  font-size: clamp(40px, 7vw, 88px);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.04em;
+  font-size: clamp(32px, 5.2vw, 68px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
   color: var(--text-primary);
   margin: 0;
   text-wrap: balance;
@@ -194,15 +170,7 @@ const panels = [
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-}
-
-.hero-title:not(.animate-in) {
-  opacity: 0;
-  transform: translateY(20px);
-}
-
-.hero-title.animate-in {
-  animation: title-rise 0.7s var(--ease-out) both;
+  animation: title-rise 0.55s var(--ease-out) both;
 }
 
 @keyframes title-rise {
@@ -225,12 +193,13 @@ const panels = [
 }
 
 .hero-subtitle {
-  font-size: clamp(15px, 1.4vw, 19px);
+  font-size: clamp(15px, 1.25vw, 17px);
   line-height: 1.7;
   color: var(--text-secondary);
-  max-width: 720px;
+  max-width: 46em;
   margin: 0;
-  text-wrap: pretty;
+  text-shadow: 0 1px 4px var(--bg-base);
+  text-wrap: balance;
 }
 
 .hero-panels {
@@ -238,14 +207,14 @@ const panels = [
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-5);
   width: 100%;
-  margin-top: var(--space-3);
+  margin-top: var(--space-4);
   text-align: left;
 }
 
 .panel {
   display: flex;
   flex-direction: column;
-  border-radius: var(--r-lg);
+  border-radius: 20px;
   border: 1px solid var(--border-default);
   background: var(--bg-glass);
   backdrop-filter: blur(18px);
@@ -259,7 +228,7 @@ const panels = [
 @media (hover: hover) {
   .panel:hover {
     border-color: var(--brand-border);
-    transform: translateY(-4px);
+    transform: translateY(-2px);
   }
 }
 
@@ -268,6 +237,10 @@ const panels = [
   aspect-ratio: 16 / 9;
   background: var(--bg-sunken);
   overflow: hidden;
+}
+
+.panel-shot:focus-visible {
+  outline-offset: -3px;
 }
 
 .panel-shot img {
@@ -280,8 +253,8 @@ const panels = [
 .panel-body {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-5);
+  gap: 10px;
+  padding: clamp(18px, 1.7vw, 24px);
   flex: 1;
 }
 
@@ -299,7 +272,7 @@ const panels = [
 }
 
 .panel-name {
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 700;
   color: var(--text-primary);
   margin: 0;
@@ -307,7 +280,7 @@ const panels = [
 }
 
 .panel-tag {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--brand-bright);
   margin: 2px 0 0;
   letter-spacing: 0.02em;
@@ -318,6 +291,7 @@ const panels = [
   line-height: 1.7;
   color: var(--text-secondary);
   margin: 0;
+  text-wrap: balance;
   flex: 1;
 }
 
@@ -341,10 +315,10 @@ const panels = [
   align-items: center;
   gap: var(--space-2);
   min-height: 44px;
-  padding: 0 var(--space-4);
+  padding: 0 20px;
   border-radius: var(--r-full);
   background: var(--brand);
-  color: #ffffff;
+  color: var(--on-brand);
   font-size: 14px;
   font-weight: 600;
   transition:
@@ -354,7 +328,7 @@ const panels = [
 
 .panel-cta:hover,
 .panel-cta:focus-visible {
-  background: var(--brand-bright);
+  background: var(--brand-hover);
   transform: translateY(-1px);
 }
 
@@ -366,10 +340,11 @@ const panels = [
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  gap: var(--space-2);
   padding: 0 var(--space-3);
-  font-size: 13px;
+  color: var(--text-secondary);
+  font-size: 14px;
   font-weight: 500;
-  color: var(--text-muted);
 }
 
 .panel-store:hover,
@@ -377,84 +352,79 @@ const panels = [
   color: var(--text-primary);
 }
 
-.scroll-indicator {
-  position: absolute;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + var(--space-5));
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-2);
-  z-index: 1;
-}
-
-.scroll-text {
-  font-size: 11px;
-  color: var(--text-faint);
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-}
-
-.scroll-arrow {
-  width: 1px;
-  height: 28px;
-  background: linear-gradient(180deg, var(--text-faint), transparent);
-  position: relative;
-  overflow: hidden;
-}
-
-.scroll-arrow::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 50%;
-  background: var(--text-primary);
-  animation: scroll-line 2s ease-in-out infinite;
-}
-
-@keyframes scroll-line {
-  0% {
-    transform: translateY(-100%);
+@media (min-width: 901px) and (max-height: 800px) {
+  .hero-section {
+    padding-top: calc(env(safe-area-inset-top, 0px) + var(--header-height) + 18px);
+    padding-bottom: var(--space-6);
   }
-  100% {
-    transform: translateY(200%);
+  .hero-content {
+    gap: var(--space-3);
+    max-width: clamp(910px, 130svh, 1040px);
+  }
+  .hero-title {
+    font-size: clamp(44px, 6.8svh, 54px);
+  }
+  .hero-panels {
+    margin-top: var(--space-2);
+  }
+  .panel-body {
+    padding: 16px 20px;
+    gap: 8px;
+  }
+  .panel-actions {
+    margin-top: 4px;
   }
 }
 
 @media (max-width: 900px) {
   .hero-panels {
     grid-template-columns: minmax(0, 1fr);
+    max-width: 620px;
+  }
+  .hero-bg {
+    height: 410px;
   }
 }
 
 @media (max-width: 640px) {
   .hero-section {
-    padding-left: var(--space-4);
-    padding-right: var(--space-4);
+    padding-inline: var(--space-4);
+    padding-bottom: var(--space-7);
   }
-
+  .hero-content {
+    gap: var(--space-3);
+  }
+  .hero-title {
+    font-size: clamp(26px, 8vw, 42px);
+  }
+  .hero-panels {
+    margin-top: var(--space-2);
+  }
   .panel-body {
     padding: var(--space-4);
   }
-
+  .panel-name {
+    font-size: 19px;
+  }
+  .panel-actions {
+    gap: var(--space-2);
+    justify-content: space-between;
+  }
+  .panel-cta,
+  .panel-store {
+    gap: 6px;
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 379px) {
   .panel-actions {
     flex-direction: column;
     align-items: stretch;
   }
-
-  .panel-cta {
-    justify-content: center;
-  }
-
+  .panel-cta,
   .panel-store {
     justify-content: center;
-  }
-
-  .scroll-indicator {
-    display: none;
   }
 }
 </style>

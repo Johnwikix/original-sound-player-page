@@ -1,0 +1,1 @@
+import e from"./LegalPage-kc0VcQ7R.js";import{d as a,c as o,o as r}from"./index-D3ebIct6.js";const i=a({__name:"DisclaimerPage",setup(c){return(t,m)=>(r(),o(e,{"document-id":"disclaimer"}))}});export{i as default};
